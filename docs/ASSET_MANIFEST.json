@@ -1,0 +1,77 @@
+{
+  "note": "Temporary stock-photo sources identified by web research. The research container could not download image binaries because outbound DNS/network access was unavailable. Codex should download locally during implementation and preserve attribution. All are placeholders, not academy photos.",
+  "assets": [
+    {
+      "file": "stock-classroom-learning.jpg",
+      "creator": "Anastasia Shuraeva",
+      "provider": "Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/kids-on-chess-lesson-8465433/",
+      "downloadUrl": "https://images.pexels.com/photos/8465433/pexels-photo-8465433.jpeg?cs=srgb&dl=pexels-anastasia-shuraeva-8465433.jpg&fm=jpg",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "placement": ["about", "training"],
+      "isPlaceholder": true,
+      "placeholderLabel": "STOCK PHOTO — REPLACE"
+    },
+    {
+      "file": "stock-students-coaching.jpg",
+      "creator": "Anastasia Shuraeva",
+      "provider": "Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/a-boy-and-a-girl-playing-chess-8466017/",
+      "downloadUrl": "https://images.pexels.com/photos/8466017/pexels-photo-8466017.jpeg?cs=srgb&dl=pexels-anastasia-shuraeva-8466017.jpg&fm=jpg",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "placement": ["hero", "programmes", "training-gallery"],
+      "isPlaceholder": true,
+      "placeholderLabel": "STOCK PHOTO — REPLACE"
+    },
+    {
+      "file": "stock-tournament-action.jpg",
+      "creator": "Ruslan Alekso",
+      "provider": "Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/children-playing-chess-in-a-tournament-setting-28397727/",
+      "downloadUrl": "https://images.pexels.com/photos/28397727/pexels-photo-28397727.jpeg?cs=srgb&dl=pexels-oskelaq-28397727.jpg&fm=jpg",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "placement": ["events", "achievements"],
+      "isPlaceholder": true,
+      "placeholderLabel": "STOCK PHOTO — REPLACE"
+    },
+    {
+      "file": "stock-tournament-overview.jpg",
+      "creator": "ÀniL",
+      "provider": "Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/overhead-view-of-kids-competing-at-chess-tournament-29595922/",
+      "downloadUrl": "https://images.pexels.com/photos/29595922/pexels-photo-29595922.jpeg?cs=srgb&dl=pexels-anilknhk-29595922.jpg&fm=jpg",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "placement": ["tournament-gallery", "events"],
+      "isPlaceholder": true,
+      "placeholderLabel": "STOCK PHOTO — REPLACE"
+    },
+    {
+      "file": "stock-chess-pieces-grey.jpg",
+      "creator": "Anastassia Anufrieva",
+      "provider": "Unsplash",
+      "sourceUrl": "https://unsplash.com/photos/a-close-up-of-a-set-of-chess-pieces-EHzVStpohCg",
+      "downloadUrl": "https://unsplash.com/photos/EHzVStpohCg/download?force=true",
+      "licenseName": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "placement": ["chess-details", "editorial-background"],
+      "isPlaceholder": true,
+      "placeholderLabel": "STOCK PHOTO — REPLACE"
+    },
+    {
+      "file": "stock-chess-pieces-dark.jpg",
+      "creator": "Raúl Gómez",
+      "provider": "Unsplash",
+      "sourceUrl": "https://unsplash.com/photos/a-close-up-of-a-chess-board-with-a-person-in-the-background-Qiy1jeG9m-o",
+      "downloadUrl": "https://unsplash.com/photos/Qiy1jeG9m-o/download?force=true",
+      "licenseName": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "placement": ["chess-details", "dark-feature"],
+      "isPlaceholder": true,
+      "placeholderLabel": "STOCK PHOTO — REPLACE"
+    }
+  ]
+}

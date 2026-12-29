@@ -1,0 +1,9 @@
+# Codex Prompt — Implement Knight Warriors Chess Academy Website
+
+Implement the Knight Warriors Chess Academy Phase 1 public website using this design kit. Start by reading `README.md` and every file in `docs/`. Inspect the target repository first and preserve any existing application structure. Use the design concept “The Knight's Path”: a premium, editorial, human-made chess academy website with custom curved SVG motifs, asymmetrical real-photo-led layouts, logo-derived navy/blue/red branding and restrained animations.
+
+Use the exact confirmed academy data in `docs/CONTENT_SEED.md`; use sample details only with visible SAMPLE/DRAFT labels. Build responsive pages and content data as specified in `docs/WEBSITE_PLAN.md`. Implement motion from `docs/MOTION_SPEC.md`, and use `styles/theme.css` as the source of brand tokens. `preview.html` is the visual north star for the homepage style, but the app must implement the full multi-page site and accessible, responsive components.
+
+Download the temporary stock images listed in `docs/ASSET_MANIFEST.md` into `public/images/placeholders/`, optimize local WebP variants, retain creator/source/licence metadata, and visibly label all stock imagery as “STOCK PHOTO — REPLACE”. If network access is not available, log that fact and use neutral local placeholders—do not silently claim downloads succeeded. Do not use stock people as the named academy coaches or claim stock event images depict Knight Warriors.
+
+Do not build the LMS in this phase. Keep the project structured so Phase 2 CMS and Phase 3 LMS can be added without rebuilding the public site. Complete responsive, accessibility, SEO, lint, typecheck and production-build checks. At the end, provide the route list, changed files, assets actually downloaded, remaining sample content, tests and run instructions.
