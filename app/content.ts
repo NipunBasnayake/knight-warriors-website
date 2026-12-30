@@ -17,25 +17,41 @@ const fallbackSiteUrl = 'https://knightwarriors.lk';
 
 function resolveSiteConfig() {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (!configured) {
-    return { siteUrl: fallbackSiteUrl, isConfigured: false, isHttps: false };
-  }
-  try {
-    const parsed = new URL(configured);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-      return {
-        siteUrl: parsed.origin,
-        isConfigured: true,
-        isHttps: parsed.protocol === 'https:',
-      };
+  if (configured) {
+    try {
+      const parsed = new URL(configured);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return {
+          siteUrl: parsed.origin,
+          isConfigured: true,
+          isHttps: parsed.protocol === 'https:',
+        };
+      }
+    } catch {
+      if (process.env.NODE_ENV === 'production') {
+        console.warn(
+          `[config] Invalid NEXT_PUBLIC_SITE_URL "${configured}". Falling back safely and disabling indexing.`
+        );
+      }
     }
-  } catch {
-    if (process.env.NODE_ENV === 'production') {
-      console.warn(
-        `[config] Invalid NEXT_PUBLIC_SITE_URL "${configured}". Falling back to unconfirmed placeholder origin and disabling indexing.`
-      );
+  }
+
+  // On Vercel Preview deployments where NEXT_PUBLIC_SITE_URL is unset, derive the Preview origin
+  // from Vercel system env vars so canonical/OG tags do not leak the unconfirmed fallback domain.
+  if (process.env.VERCEL_ENV === 'preview') {
+    const previewHost = process.env.VERCEL_BRANCH_URL?.trim() || process.env.VERCEL_URL?.trim();
+    if (previewHost) {
+      try {
+        const parsed = new URL(previewHost.startsWith('http') ? previewHost : `https://${previewHost}`);
+        if (parsed.protocol === 'https:') {
+          return { siteUrl: parsed.origin, isConfigured: false, isHttps: true };
+        }
+      } catch {
+        // Fall back safely if system env var is malformed
+      }
     }
   }
+
   return { siteUrl: fallbackSiteUrl, isConfigured: false, isHttps: false };
 }
 
@@ -43,9 +59,13 @@ const siteConfig = resolveSiteConfig();
 
 export const siteUrl = siteConfig.siteUrl;
 export const isSiteUrlConfigured = siteConfig.isConfigured;
-// Fail-safe indexing guard: indexing is allowed ONLY when ALLOW_INDEXING is strictly "true"
-// AND NEXT_PUBLIC_SITE_URL is explicitly configured as an HTTPS origin.
-export const allowIndexing = process.env.ALLOW_INDEXING === 'true' && siteConfig.isConfigured && siteConfig.isHttps;
+// Fail-safe indexing guard: indexing is allowed ONLY when ALLOW_INDEXING is strictly "true",
+// VERCEL_ENV is NOT "preview", AND NEXT_PUBLIC_SITE_URL is explicitly configured as an HTTPS origin.
+export const allowIndexing =
+  process.env.ALLOW_INDEXING === 'true' &&
+  process.env.VERCEL_ENV !== 'preview' &&
+  siteConfig.isConfigured &&
+  siteConfig.isHttps;
 
 export const academy = {
   name: 'Knight Warriors Chess Academy',
