@@ -15,19 +15,37 @@ export type Branch = { name: string; slug: string };
 
 const fallbackSiteUrl = 'https://knightwarriors.lk';
 
-function resolveSiteUrl() {
+function resolveSiteConfig() {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (!configured) return fallbackSiteUrl;
+  if (!configured) {
+    return { siteUrl: fallbackSiteUrl, isConfigured: false, isHttps: false };
+  }
   try {
     const parsed = new URL(configured);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.origin;
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return {
+        siteUrl: parsed.origin,
+        isConfigured: true,
+        isHttps: parsed.protocol === 'https:',
+      };
+    }
   } catch {
-    // Fall back safely if env var is malformed
+    if (process.env.NODE_ENV === 'production') {
+      console.warn(
+        `[config] Invalid NEXT_PUBLIC_SITE_URL "${configured}". Falling back to unconfirmed placeholder origin and disabling indexing.`
+      );
+    }
   }
-  return fallbackSiteUrl;
+  return { siteUrl: fallbackSiteUrl, isConfigured: false, isHttps: false };
 }
 
-export const siteUrl = resolveSiteUrl();
+const siteConfig = resolveSiteConfig();
+
+export const siteUrl = siteConfig.siteUrl;
+export const isSiteUrlConfigured = siteConfig.isConfigured;
+// Fail-safe indexing guard: indexing is allowed ONLY when ALLOW_INDEXING is strictly "true"
+// AND NEXT_PUBLIC_SITE_URL is explicitly configured as an HTTPS origin.
+export const allowIndexing = process.env.ALLOW_INDEXING === 'true' && siteConfig.isConfigured && siteConfig.isHttps;
 
 export const academy = {
   name: 'Knight Warriors Chess Academy',
@@ -164,5 +182,6 @@ export const navItems = [
 ] as const;
 
 export function waLink(index = 0) {
-  return `https://wa.me/${academy.whatsapp[index]}`;
+  const number = academy.whatsapp[index] ?? academy.whatsapp[0];
+  return `https://wa.me/${number}`;
 }

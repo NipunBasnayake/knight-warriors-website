@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Manrope, Noto_Sans_Sinhala } from 'next/font/google';
-import { academy, images, siteUrl } from './content';
+import { academy, allowIndexing, images, siteUrl } from './content';
 import './globals.css';
 
 const manrope = Manrope({
@@ -16,8 +16,6 @@ const notoSansSinhala = Noto_Sans_Sinhala({
   variable: '--font-sinhala',
   display: 'swap',
 });
-
-const allowIndexing = process.env.ALLOW_INDEXING !== 'false';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

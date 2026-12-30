@@ -3,13 +3,21 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 async function main() {
-  const directory = path.join(process.cwd(), 'public', 'images', 'placeholders');
-  const files = (await fs.readdir(directory)).filter((file) => /\.(jpe?g|png)$/i.test(file));
+  const sourceDir = path.join(process.cwd(), 'assets-src', 'placeholders');
+  const outputDir = path.join(process.cwd(), 'public', 'images', 'placeholders');
+  await fs.mkdir(outputDir, { recursive: true });
+
+  const files = (await fs.readdir(sourceDir)).filter((file) => /\.(jpe?g|png)$/i.test(file));
+  if (files.length === 0) {
+    console.warn(`No source .jpg/.jpeg/.png images found in ${sourceDir}.`);
+    return;
+  }
+
   let failures = 0;
 
   for (const file of files) {
-    const input = path.join(directory, file);
-    const output = path.join(directory, file.replace(/\.(jpe?g|png)$/i, '.webp'));
+    const input = path.join(sourceDir, file);
+    const output = path.join(outputDir, file.replace(/\.(jpe?g|png)$/i, '.webp'));
     try {
       const info = await sharp(input)
         .rotate()

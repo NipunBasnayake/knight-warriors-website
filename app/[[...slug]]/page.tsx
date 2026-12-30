@@ -250,7 +250,6 @@ function Schedule({ headingAs = 'h3' }: { headingAs?: 'h2' | 'h3' }) {
   const Heading = headingAs;
   return (
     <div className="schedule-card">
-      <span className="status-note">Sample schedule — confirm with academy</span>
       <Heading className="schedule-heading">A week on the board</Heading>
       <p>Illustrative week: 4–10 January 2027 · two hours per session.</p>
       {sampleSchedule.map(([day, branch, time]) => (
