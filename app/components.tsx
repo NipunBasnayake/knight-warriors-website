@@ -9,12 +9,12 @@ export { GalleryGrid, Header };
 export function StockImage({
   asset,
   className = '',
-  priority = false,
+  preload = false,
   sizes = '(max-width: 760px) 100vw, 60vw',
 }: {
   asset: ImageAsset;
   className?: string;
-  priority?: boolean;
+  preload?: boolean;
   sizes?: string;
 }) {
   return (
@@ -25,7 +25,7 @@ export function StockImage({
         alt={asset.alt}
         width={asset.width}
         height={asset.height}
-        priority={priority}
+        preload={preload}
         sizes={sizes}
       />
       {asset.isPlaceholder && <span className="stock-label">{asset.placeholderLabel}</span>}

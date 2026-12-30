@@ -54,7 +54,7 @@ export function Header({ currentPath = '' }: { currentPath?: string }) {
     <header ref={headerRef} className="site-header">
       <div className="kw-container nav-shell">
         <Link className="brand" href="/" aria-label="Knight Warriors Chess Academy home">
-          <Image src="/images/knight-warriors-logo-sm.webp" alt="" width={55} height={55} priority />
+          <Image src="/images/knight-warriors-logo-sm.webp" alt="" width={55} height={55} preload />
           <span className="brand-copy">
             <strong>KNIGHT WARRIORS</strong>
             <span>CHESS ACADEMY</span>

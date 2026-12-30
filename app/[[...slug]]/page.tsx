@@ -6,7 +6,7 @@ import { academy, albums, branches, coaches, images, programmes, sampleEvents, s
 
 export const dynamicParams = false;
 
-type Props = { params: { slug?: string[] } };
+type Props = { params: Promise<{ slug?: string[] }> };
 
 const routes = [
   '',
@@ -161,7 +161,8 @@ function getPageMeta(slug?: string[]): { title: string; description: string; pat
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const meta = getPageMeta(params.slug);
+  const { slug } = await params;
+  const meta = getPageMeta(slug);
   const canonicalPath = meta.path ? `/${meta.path}` : '/';
   const ogImage = {
     url: images.students.src,
@@ -292,7 +293,7 @@ function Home() {
           </div>
           <div className="hero-art">
             <figure className="hero-photo main">
-              <StockImage asset={images.students} priority sizes="(max-width: 760px) 80vw, 40vw" />
+              <StockImage asset={images.students} preload sizes="(max-width: 760px) 80vw, 40vw" />
             </figure>
             <figure className="hero-photo secondary">
               <StockImage asset={images.classroom} sizes="(max-width: 760px) 45vw, 22vw" />
@@ -1126,8 +1127,9 @@ function Privacy() {
   );
 }
 
-export default function Page({ params }: Props) {
-  const parts = params.slug ?? [];
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  const parts = slug ?? [];
   const path = parts.join('/');
 
   if (parts.length === 0) return <Home />;
