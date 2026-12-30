@@ -1,0 +1,31 @@
+{
+  "name": "knight-warriors-chess-academy",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "optimize:images": "tsx scripts/optimize-images.ts"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.18",
+    "typescript": "5.7.2"
+  }
+}

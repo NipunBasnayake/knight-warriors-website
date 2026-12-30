@@ -1,0 +1,92 @@
+{
+  "academy": {
+    "name": "Knight Warriors Chess Academy",
+    "established": 2015,
+    "tagline": "A Living Reflection of Excellence in the Game of the Wise.",
+    "primaryArea": "Puttalam District",
+    "mainLocation": "Nattandiya",
+    "trainingModes": ["Physical", "Online"],
+    "languages": ["Sinhala", "English"],
+    "registrationMethod": "Contact us",
+    "vision": {
+      "status": "draft",
+      "text": "To become a leading and trusted chess education community in Sri Lanka, nurturing intelligent, disciplined and confident individuals who achieve excellence both on and beyond the chessboard."
+    },
+    "mission": {
+      "status": "draft",
+      "text": "To deliver quality and accessible chess education through structured training, experienced coaching, practical learning and competitive opportunities, empowering every student to progress from their first chess move towards their highest potential."
+    }
+  },
+  "contact": {
+    "phones": ["+94 77 649 6570", "+94 77 880 6029"],
+    "whatsapp": ["+94776496570", "+94778806029"],
+    "email": "chess.knightwarriors@gmail.com",
+    "mainLocation": "Nattandiya, Sri Lanka",
+    "fullAddress": null,
+    "mapUrl": null
+  },
+  "branches": [
+    { "name": "Nattandiya", "slug": "nattandiya", "status": "supplied", "address": null, "mapUrl": null },
+    { "name": "Dankotuwa", "slug": "dankotuwa", "status": "supplied", "address": null, "mapUrl": null },
+    { "name": "Kirimatiyana", "slug": "kirimatiyana", "status": "supplied", "address": null, "mapUrl": null },
+    { "name": "Botalegama", "slug": "botalegama", "status": "supplied", "address": null, "mapUrl": null },
+    { "name": "Mahawewa", "slug": "mahawewa", "status": "supplied", "address": null, "mapUrl": null },
+    { "name": "Lunuwila", "slug": "lunuwila", "status": "supplied", "address": null, "mapUrl": null },
+    { "name": "Negombo", "slug": "negombo", "status": "supplied", "address": null, "mapUrl": null }
+  ],
+  "coaches": [
+    {
+      "name": "Hasantha Abeywardhana",
+      "role": "Chess Coach",
+      "credentialTextAsSupplied": "DI Fide, NSC - SLSCA",
+      "portrait": null,
+      "bio": null,
+      "status": "partial"
+    },
+    {
+      "name": "Nipun Basnayaka",
+      "role": "Chess Coach",
+      "credentialTextAsSupplied": "Level I CFSL, NSC - SLSCA",
+      "portrait": null,
+      "bio": null,
+      "status": "partial"
+    }
+  ],
+  "sampleProgrammes": [
+    { "title": "Beginner Chess Programme", "status": "sample" },
+    { "title": "Intermediate Chess Programme", "status": "sample" },
+    { "title": "Advanced Chess Programme", "status": "sample" },
+    { "title": "Individual Coaching", "status": "sample" },
+    { "title": "Online Chess Coaching", "status": "sample" },
+    { "title": "Tournament Practice / Preparation", "status": "sample" }
+  ],
+  "sampleTimetable": {
+    "status": "sample-not-confirmed",
+    "weekStart": "2027-01-04",
+    "sessionDurationHours": 2,
+    "sessions": [
+      { "date": "2027-01-04", "day": "Monday", "branch": "Nattandiya", "start": "16:00", "end": "18:00" },
+      { "date": "2027-01-05", "day": "Tuesday", "branch": "Dankotuwa", "start": "16:00", "end": "18:00" },
+      { "date": "2027-01-06", "day": "Wednesday", "branch": "Kirimatiyana", "start": "16:00", "end": "18:00" },
+      { "date": "2027-01-07", "day": "Thursday", "branch": "Botalegama", "start": "16:00", "end": "18:00" },
+      { "date": "2027-01-08", "day": "Friday", "branch": "Mahawewa", "start": "16:00", "end": "18:00" },
+      { "date": "2027-01-09", "day": "Saturday", "branch": "Lunuwila", "start": "09:00", "end": "11:00" },
+      { "date": "2027-01-10", "day": "Sunday", "branch": "Negombo", "start": "09:00", "end": "11:00" }
+    ]
+  },
+  "sampleEvents": [
+    { "title": "Junior Chess Championship", "status": "sample", "date": null, "venue": null },
+    { "title": "Chess Training Workshop", "status": "sample", "date": null, "venue": null },
+    { "title": "Online Practice Arena", "status": "sample", "date": null, "venue": null }
+  ],
+  "galleryCategories": [
+    "Achievements & Awards",
+    "Events & Tournaments",
+    "Training Sessions",
+    "Coaches & Academy Team",
+    "Branches & Academy Life",
+    "Chess Camps & Workshops",
+    "Online Training",
+    "Our Journey Since 2015"
+  ]
+}
