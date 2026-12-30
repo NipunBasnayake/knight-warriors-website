@@ -83,6 +83,13 @@ Desktop.ini
 # ==========================================
 *.pem
 *.key
+*.p12
+*.pfx
+*.jks
+*.crt
+id_rsa*
+credentials*.json
+service-account*.json
 
 # ==========================================
 # Temporary files

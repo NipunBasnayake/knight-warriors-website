@@ -1,2 +1,12 @@
 import type { MetadataRoute } from 'next';
-export default function robots(): MetadataRoute.Robots { return { rules: { userAgent: '*', allow: '/' }, sitemap: 'https://knightwarriors.lk/sitemap.xml' }; }
+import { siteUrl } from './content';
+
+export default function robots(): MetadataRoute.Robots {
+  const allowIndexing = process.env.ALLOW_INDEXING !== 'false';
+  return {
+    rules: allowIndexing
+      ? { userAgent: '*', allow: '/' }
+      : { userAgent: '*', disallow: '/' },
+    sitemap: `${siteUrl}/sitemap.xml`,
+  };
+}

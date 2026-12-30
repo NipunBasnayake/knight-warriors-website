@@ -5,6 +5,9 @@
   --kw-red: #EE1B24;
   --kw-steel: #9CA0A4;
   --kw-white: #FFFFFF;
+  /* Accessible text/interactive variants preserving brand hues for WCAG AA contrast */
+  --kw-blue-text: #156A9F;
+  --kw-red-text: #C8121A;
   --kw-ink: #111B2B;
   --kw-muted: #687386;
   --kw-paper: #F7F8FA;
@@ -23,16 +26,43 @@
   --kw-motion-medium: 280ms;
   --kw-motion-reveal: 680ms;
 }
+
 .kw-container { width: min(var(--kw-content-width), calc(100% - 48px)); margin-inline: auto; }
-.kw-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--kw-blue); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.kw-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--kw-blue-text); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 .kw-eyebrow::before { content: ""; width: 28px; height: 2px; border-radius: 4px; background: var(--kw-red); }
 .kw-button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 800; transition: transform var(--kw-motion-medium) var(--kw-ease-editorial), box-shadow var(--kw-motion-medium) ease, background var(--kw-motion-fast) ease; }
-.kw-button:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--kw-blue); outline-offset: 3px; }
-.kw-button-primary { color: var(--kw-white); background: var(--kw-red); box-shadow: 0 12px 28px rgba(238, 27, 36, .20); }
-.kw-button-primary:hover { transform: translateY(-2px); }
-.kw-section-wave { display: block; width: 100%; height: auto; color: var(--kw-white); }
-.kw-stock-placeholder { display: inline-flex; padding: 6px 9px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; color: white; background: rgba(10,18,32,.76); font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; backdrop-filter: blur(8px); }
-.kw-card { border: 1px solid var(--kw-line); border-radius: var(--kw-radius-md); background: var(--kw-white); transition: transform var(--kw-motion-medium) var(--kw-ease-editorial), box-shadow var(--kw-motion-medium) ease; }
-.kw-card:hover { transform: translateY(-5px); box-shadow: var(--kw-shadow-card); }
-@media (max-width: 760px) { .kw-container { width: min(var(--kw-content-width), calc(100% - 34px)); } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+.kw-button:hover { transform: translateY(-2px); }
+.kw-button:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--kw-blue-text); outline-offset: 3px; }
+.kw-button-primary { color: var(--kw-white); background: var(--kw-red-text); box-shadow: 0 12px 28px rgba(238, 27, 36, .20); }
+.kw-button-primary:hover { background: #a80e15; box-shadow: 0 16px 34px rgba(238, 27, 36, .28); }
+.kw-button-outline { border: 1px solid rgba(255, 255, 255, .45); color: var(--kw-white); background: transparent; }
+.kw-button-dark-outline { border: 1px solid var(--kw-navy); color: var(--kw-navy); background: transparent; }
+.kw-button-light { color: var(--kw-navy); background: var(--kw-white); }
+.kw-button-blue { color: var(--kw-white); background: var(--kw-blue-text); }
+.kw-button-blue:hover { background: #125a87; }
+
+@media (max-width: 760px) {
+  .kw-container { width: min(var(--kw-content-width), calc(100% - 34px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .kw-button:hover,
+  .program-card:hover,
+  .event-card:hover,
+  .coach-card:hover,
+  .branch-card:hover,
+  .hero-photo:hover img,
+  .event-card:hover .event-image img,
+  .achievement-photos figure:hover img,
+  .gallery-item:hover img,
+  .album-card:hover img,
+  .text-link:hover span {
+    transform: none !important;
+  }
+}

@@ -1,6 +1,8 @@
 export type ImageAsset = {
   src: string;
   alt: string;
+  width: number;
+  height: number;
   isPlaceholder: boolean;
   placeholderLabel?: string;
   creator?: string;
@@ -10,6 +12,22 @@ export type ImageAsset = {
 
 export type Programme = { title: string; slug: string; summary: string; format: string; icon: string };
 export type Branch = { name: string; slug: string };
+
+const fallbackSiteUrl = 'https://knightwarriors.lk';
+
+function resolveSiteUrl() {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (!configured) return fallbackSiteUrl;
+  try {
+    const parsed = new URL(configured);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.origin;
+  } catch {
+    // Fall back safely if env var is malformed
+  }
+  return fallbackSiteUrl;
+}
+
+export const siteUrl = resolveSiteUrl();
 
 export const academy = {
   name: 'Knight Warriors Chess Academy',
@@ -25,12 +43,72 @@ export const academy = {
 };
 
 export const images: Record<string, ImageAsset> = {
-  students: { src: '/images/placeholders/stock-students-coaching.webp', alt: 'Children concentrating over a chess board during a coaching session', isPlaceholder: true, placeholderLabel: 'STOCK PHOTO — REPLACE', creator: 'Anastasia Shuraeva', sourceUrl: 'https://www.pexels.com/photo/a-boy-and-a-girl-playing-chess-8466017/', licenseName: 'Pexels License' },
-  classroom: { src: '/images/placeholders/stock-classroom-learning.webp', alt: 'Young learners gathered around a chess lesson', isPlaceholder: true, placeholderLabel: 'STOCK PHOTO — REPLACE', creator: 'Anastasia Shuraeva', sourceUrl: 'https://www.pexels.com/photo/kids-on-chess-lesson-8465433/', licenseName: 'Pexels License' },
-  tournament: { src: '/images/placeholders/stock-tournament-action.webp', alt: 'Children playing chess in a tournament setting', isPlaceholder: true, placeholderLabel: 'STOCK PHOTO — REPLACE', creator: 'Ruslan Alekso', sourceUrl: 'https://www.pexels.com/photo/children-playing-chess-in-a-tournament-setting-28397727/', licenseName: 'Pexels License' },
-  overview: { src: '/images/placeholders/stock-tournament-overview.webp', alt: 'Overhead view of children competing at chess boards', isPlaceholder: true, placeholderLabel: 'STOCK PHOTO — REPLACE', creator: 'ÀniL', sourceUrl: 'https://www.pexels.com/photo/overhead-view-of-kids-competing-at-chess-tournament-29595922/', licenseName: 'Pexels License' },
-  greyPieces: { src: '/images/placeholders/stock-chess-pieces-grey-unavailable.svg', alt: 'Neutral chess detail placeholder; the manifest image was unavailable to download', isPlaceholder: true, placeholderLabel: 'STOCK PHOTO — REPLACE · DOWNLOAD FAILED', creator: 'Anastassia Anufrieva', sourceUrl: 'https://unsplash.com/photos/a-close-up-of-a-set-of-chess-pieces-EHzVStpohCg', licenseName: 'Unsplash License' },
-  darkPieces: { src: '/images/placeholders/stock-chess-pieces-dark-unavailable.svg', alt: 'Neutral chess detail placeholder; the manifest image was unavailable to download', isPlaceholder: true, placeholderLabel: 'STOCK PHOTO — REPLACE · DOWNLOAD FAILED', creator: 'Raúl Gómez', sourceUrl: 'https://unsplash.com/photos/a-close-up-of-a-chess-board-with-a-person-in-the-background-Qiy1jeG9m-o', licenseName: 'Unsplash License' },
+  students: {
+    src: '/images/placeholders/stock-students-coaching.webp',
+    alt: 'Children concentrating over a chess board during a coaching session',
+    width: 1600,
+    height: 1068,
+    isPlaceholder: true,
+    placeholderLabel: 'STOCK PHOTO — REPLACE',
+    creator: 'Anastasia Shuraeva',
+    sourceUrl: 'https://www.pexels.com/photo/a-boy-and-a-girl-playing-chess-8466017/',
+    licenseName: 'Pexels License',
+  },
+  classroom: {
+    src: '/images/placeholders/stock-classroom-learning.webp',
+    alt: 'Young learners gathered around a chess lesson',
+    width: 1600,
+    height: 1068,
+    isPlaceholder: true,
+    placeholderLabel: 'STOCK PHOTO — REPLACE',
+    creator: 'Anastasia Shuraeva',
+    sourceUrl: 'https://www.pexels.com/photo/kids-on-chess-lesson-8465433/',
+    licenseName: 'Pexels License',
+  },
+  tournament: {
+    src: '/images/placeholders/stock-tournament-action.webp',
+    alt: 'Children playing chess in a tournament setting',
+    width: 1600,
+    height: 1066,
+    isPlaceholder: true,
+    placeholderLabel: 'STOCK PHOTO — REPLACE',
+    creator: 'Ruslan Alekso',
+    sourceUrl: 'https://www.pexels.com/photo/children-playing-chess-in-a-tournament-setting-28397727/',
+    licenseName: 'Pexels License',
+  },
+  overview: {
+    src: '/images/placeholders/stock-tournament-overview.webp',
+    alt: 'Overhead view of children competing at chess boards',
+    width: 900,
+    height: 1200,
+    isPlaceholder: true,
+    placeholderLabel: 'STOCK PHOTO — REPLACE',
+    creator: 'ÀniL',
+    sourceUrl: 'https://www.pexels.com/photo/overhead-view-of-kids-competing-at-chess-tournament-29595922/',
+    licenseName: 'Pexels License',
+  },
+  greyPieces: {
+    src: '/images/placeholders/stock-chess-pieces-grey-unavailable.svg',
+    alt: 'Neutral chess detail placeholder; the manifest image was unavailable to download',
+    width: 1200,
+    height: 800,
+    isPlaceholder: true,
+    placeholderLabel: 'STOCK PHOTO — REPLACE · DOWNLOAD FAILED',
+    creator: 'Anastassia Anufrieva',
+    sourceUrl: 'https://unsplash.com/photos/a-close-up-of-a-set-of-chess-pieces-EHzVStpohCg',
+    licenseName: 'Unsplash License',
+  },
+  darkPieces: {
+    src: '/images/placeholders/stock-chess-pieces-dark-unavailable.svg',
+    alt: 'Neutral chess detail placeholder; the manifest image was unavailable to download',
+    width: 1200,
+    height: 800,
+    isPlaceholder: true,
+    placeholderLabel: 'STOCK PHOTO — REPLACE · DOWNLOAD FAILED',
+    creator: 'Raúl Gómez',
+    sourceUrl: 'https://unsplash.com/photos/a-close-up-of-a-chess-board-with-a-person-in-the-background-Qiy1jeG9m-o',
+    licenseName: 'Unsplash License',
+  },
 };
 
 export const programmes: Programme[] = [
@@ -50,7 +128,13 @@ export const coaches = [
 export const branches: Branch[] = ['Nattandiya', 'Dankotuwa', 'Kirimatiyana', 'Botalegama', 'Mahawewa', 'Lunuwila', 'Negombo'].map((name) => ({ name, slug: name.toLowerCase() }));
 
 export const sampleSchedule = [
-  ['Monday, 4 January', 'Nattandiya', '4:00–6:00 PM'], ['Tuesday, 5 January', 'Dankotuwa', '4:00–6:00 PM'], ['Wednesday, 6 January', 'Kirimatiyana', '4:00–6:00 PM'], ['Thursday, 7 January', 'Botalegama', '4:00–6:00 PM'], ['Friday, 8 January', 'Mahawewa', '4:00–6:00 PM'], ['Saturday, 9 January', 'Lunuwila', '9:00–11:00 AM'], ['Sunday, 10 January', 'Negombo', '9:00–11:00 AM'],
+  ['Monday, 4 January', 'Nattandiya', '4:00–6:00 PM'],
+  ['Tuesday, 5 January', 'Dankotuwa', '4:00–6:00 PM'],
+  ['Wednesday, 6 January', 'Kirimatiyana', '4:00–6:00 PM'],
+  ['Thursday, 7 January', 'Botalegama', '4:00–6:00 PM'],
+  ['Friday, 8 January', 'Mahawewa', '4:00–6:00 PM'],
+  ['Saturday, 9 January', 'Lunuwila', '9:00–11:00 AM'],
+  ['Sunday, 10 January', 'Negombo', '9:00–11:00 AM'],
 ];
 
 export const sampleEvents = [
@@ -71,7 +155,14 @@ export const albums = [
 ];
 
 export const navItems = [
-  ['About', '/about'], ['Programmes', '/programmes'], ['Coaches', '/coaches'], ['Branches', '/branches'], ['Events', '/events'], ['Gallery', '/gallery'],
-];
+  ['About', '/about'],
+  ['Programmes', '/programmes'],
+  ['Coaches', '/coaches'],
+  ['Branches', '/branches'],
+  ['Events', '/events'],
+  ['Gallery', '/gallery'],
+] as const;
 
-export function waLink(index = 0) { return `https://wa.me/${academy.whatsapp[index]}`; }
+export function waLink(index = 0) {
+  return `https://wa.me/${academy.whatsapp[index]}`;
+}
