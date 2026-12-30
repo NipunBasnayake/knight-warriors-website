@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Manrope, Noto_Sans_Sinhala } from 'next/font/google';
 import { academy, allowIndexing, images, siteUrl } from './content';
+import { MotionProvider, ScrollProgress } from './motion';
 import './globals.css';
 
 const manrope = Manrope({
@@ -72,7 +73,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, '\\u003c') }}
         />
-        {children}
+        <MotionProvider>
+          <ScrollProgress />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

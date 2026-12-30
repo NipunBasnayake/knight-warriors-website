@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { GalleryGrid, SiteChrome, StockImage } from '../components';
 import { academy, albums, branches, coaches, images, programmes, sampleEvents, sampleSchedule, waLink } from '../content';
+import { CountUp, HeroKnightPath, ImageReveal, Reveal, StaggerGrid, StaggerItem } from '../motion';
 
 export const dynamicParams = false;
 
@@ -229,7 +230,7 @@ function CTA() {
   return (
     <section className="cta-section">
       <div className="kw-container">
-        <div className="cta-card">
+        <Reveal className="cta-card">
           <div className="cta-copy">
             <h2>Ready for the next move?</h2>
             <p>
@@ -240,7 +241,7 @@ function CTA() {
           <Link className="kw-button kw-button-light" href="/contact">
             Contact the academy <span aria-hidden="true">↗</span>
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -291,6 +292,7 @@ function Home() {
             <p className="hero-note">Established 2015 · Main location: Nattandiya · Puttalam District</p>
           </div>
           <div className="hero-art">
+            <HeroKnightPath />
             <figure className="hero-photo main">
               <StockImage asset={images.students} preload sizes="(max-width: 760px) 80vw, 40vw" />
             </figure>
@@ -317,7 +319,7 @@ function Home() {
             <span>Academy established</span>
           </div>
           <div className="fact">
-            <strong>7</strong>
+            <strong><CountUp target={7} /></strong>
             <span>Supplied training locations</span>
           </div>
           <div className="fact">
@@ -335,7 +337,7 @@ function Home() {
 
       <section className="section">
         <div className="kw-container about-grid">
-          <div className="about-visual">
+          <ImageReveal className="about-visual">
             <div className="about-image">
               <StockImage asset={images.classroom} sizes="(max-width: 760px) 92vw, 45vw" />
             </div>
@@ -343,8 +345,8 @@ function Home() {
               <strong>Move with purpose.</strong>
               <span>The Knight&apos;s Path</span>
             </div>
-          </div>
-          <div className="about-copy">
+          </ImageReveal>
+          <Reveal className="about-copy" delay={0.08}>
             <Eyebrow>The academy</Eyebrow>
             <h2>Chess is a way of thinking, not just a game.</h2>
             <p>
@@ -368,67 +370,71 @@ function Home() {
               Suggested values — draft awaiting academy approval
             </p>
             <ArrowLink href="/about">Discover the academy</ArrowLink>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="section section-paper">
         <div className="kw-container">
-          <div className="section-head">
+          <Reveal className="section-head">
             <Eyebrow>Training pathways</Eyebrow>
             <h2>Find the right next move.</h2>
             <p>
               These programme categories are proposed placeholders while the academy confirms its official course
               structure, schedules and fees.
             </p>
-          </div>
-          <div className="program-grid">
+          </Reveal>
+          <StaggerGrid className="program-grid">
             {programmes.map((programme) => (
-              <article className="program-card" key={programme.slug}>
-                <div className="program-icon" aria-hidden="true">
-                  {programme.icon}
-                </div>
-                <h3>{programme.title}</h3>
-                <p>{programme.summary}</p>
-                <ArrowLink href={`/programmes/${programme.slug}`}>View programme</ArrowLink>
-              </article>
+              <StaggerItem key={programme.slug}>
+                <article className="program-card">
+                  <div className="program-icon" aria-hidden="true">
+                    {programme.icon}
+                  </div>
+                  <h3>{programme.title}</h3>
+                  <p>{programme.summary}</p>
+                  <ArrowLink href={`/programmes/${programme.slug}`}>View programme</ArrowLink>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       <section className="section">
         <div className="kw-container">
-          <div className="section-head">
+          <Reveal className="section-head">
             <Eyebrow>Meet the coaches</Eyebrow>
             <h2>Guidance for every position.</h2>
             <p>
               Meet the supplied coaching team. Biographies and approved portrait photographs are still awaiting academy
               confirmation.
             </p>
-          </div>
-          <div className="coach-grid">
+          </Reveal>
+          <StaggerGrid className="coach-grid" stagger={0.08}>
             {coaches.map((coach) => (
-              <article className="coach-card" key={coach.slug}>
-                <div className="coach-avatar" aria-hidden="true">
-                  {coach.initials}
-                </div>
-                <div className="coach-info">
-                  <span className="coach-role">{coach.role}</span>
-                  <h3>{coach.name}</h3>
-                  <p>{coach.credentials}</p>
-                  <p className="sample-note">Portrait and biography to confirm</p>
-                  <ArrowLink href={`/coaches/${coach.slug}`}>View profile</ArrowLink>
-                </div>
-              </article>
+              <StaggerItem key={coach.slug}>
+                <article className="coach-card">
+                  <div className="coach-avatar" aria-hidden="true">
+                    {coach.initials}
+                  </div>
+                  <div className="coach-info">
+                    <span className="coach-role">{coach.role}</span>
+                    <h3>{coach.name}</h3>
+                    <p>{coach.credentials}</p>
+                    <p className="sample-note">Portrait and biography to confirm</p>
+                    <ArrowLink href={`/coaches/${coach.slug}`}>View profile</ArrowLink>
+                  </div>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       <section className="achievement-band">
         <div className="kw-container achievement-inner">
-          <div>
+          <Reveal>
             <Eyebrow dark>Verified, when ready</Eyebrow>
             <h2>Every result deserves the right story.</h2>
             <p>
@@ -436,8 +442,8 @@ function Home() {
               approval. The public achievements archive is ready for verified records.
             </p>
             <ArrowLink href="/achievements">Explore achievements</ArrowLink>
-          </div>
-          <div className="achievement-photos">
+          </Reveal>
+          <ImageReveal className="achievement-photos" delay={0.1}>
             <figure>
               <StockImage asset={images.tournament} sizes="(max-width: 760px) 52vw, 30vw" />
             </figure>
@@ -447,45 +453,47 @@ function Home() {
             <figure>
               <StockImage asset={images.greyPieces} sizes="(max-width: 760px) 45vw, 24vw" />
             </figure>
-          </div>
+          </ImageReveal>
         </div>
       </section>
 
       <section className="section">
         <div className="kw-container">
-          <div className="section-head">
+          <Reveal className="section-head">
             <Eyebrow>On the calendar</Eyebrow>
             <h2>Make room for the next game.</h2>
             <p>
               Event cards are sample placeholders for the design system. No upcoming tournament has been confirmed in
               the supplied brief.
             </p>
-          </div>
-          <div className="event-grid">
+          </Reveal>
+          <StaggerGrid className="event-grid">
             {sampleEvents.map((event) => (
-              <article className="event-card" key={event.slug}>
-                <div className="event-image">
-                  <StockImage asset={event.image} sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 33vw" />
-                </div>
-                <div className="event-copy">
-                  <span className="event-tag">Sample event</span>
-                  <h3>{event.title}</h3>
-                  <p>{event.note}</p>
-                  <ArrowLink href={`/events/${event.slug}`}>Event details</ArrowLink>
-                </div>
-              </article>
+              <StaggerItem key={event.slug}>
+                <article className="event-card">
+                  <div className="event-image">
+                    <StockImage asset={event.image} sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+                  </div>
+                  <div className="event-copy">
+                    <span className="event-tag">Sample event</span>
+                    <h3>{event.title}</h3>
+                    <p>{event.note}</p>
+                    <ArrowLink href={`/events/${event.slug}`}>Event details</ArrowLink>
+                  </div>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       <section className="section section-paper">
         <div className="kw-container">
-          <div className="section-head">
+          <Reveal className="section-head">
             <Eyebrow>Gallery</Eyebrow>
             <h2>A place for the moments between moves.</h2>
             <p>Temporary stock imagery is clearly marked until approved academy photography and consent records are available.</p>
-          </div>
+          </Reveal>
           <div className="gallery-grid">
             {albums.slice(0, 5).map((album) => (
               <Link href={`/gallery/${album.slug}`} className="gallery-item" key={album.slug}>
@@ -505,22 +513,26 @@ function Home() {
 
       <section className="section branches">
         <div className="kw-container">
-          <div className="section-head">
+          <Reveal className="section-head">
             <Eyebrow>Find your branch</Eyebrow>
             <h2>Seven locations. One shared path.</h2>
             <p>Branch names are supplied. Street addresses, map pins, contact persons and confirmed timetables are still to be collected.</p>
-          </div>
+          </Reveal>
           <div className="branch-layout">
-            <div className="branch-grid">
+            <StaggerGrid className="branch-grid" stagger={0.045}>
               {branches.map((branch) => (
-                <Link href={`/branches/${branch.slug}`} className="branch-card" key={branch.slug}>
-                  <i aria-hidden="true" />
-                  <span>{branch.name}</span>
-                  <span aria-hidden="true">↗</span>
-                </Link>
+                <StaggerItem key={branch.slug}>
+                  <Link href={`/branches/${branch.slug}`} className="branch-card">
+                    <i aria-hidden="true" />
+                    <span>{branch.name}</span>
+                    <span aria-hidden="true">↗</span>
+                  </Link>
+                </StaggerItem>
               ))}
-            </div>
-            <Schedule />
+            </StaggerGrid>
+            <Reveal delay={0.1}>
+              <Schedule />
+            </Reveal>
           </div>
         </div>
       </section>
@@ -620,20 +632,22 @@ function Programmes() {
       <div className="page-body">
         <section className="section">
           <div className="kw-container">
-            <div className="program-grid">
+            <StaggerGrid className="program-grid">
               {programmes.map((programme) => (
-                <article className="program-card" key={programme.slug}>
-                  <span className="status-note">Sample programme</span>
-                  <div className="program-icon" aria-hidden="true">
-                    {programme.icon}
-                  </div>
-                  <h2 className="card-heading">{programme.title}</h2>
-                  <p>{programme.summary}</p>
-                  <p className="sample-note">{programme.format}</p>
-                  <ArrowLink href={`/programmes/${programme.slug}`}>Programme details</ArrowLink>
-                </article>
+                <StaggerItem key={programme.slug}>
+                  <article className="program-card">
+                    <span className="status-note">Sample programme</span>
+                    <div className="program-icon" aria-hidden="true">
+                      {programme.icon}
+                    </div>
+                    <h2 className="card-heading">{programme.title}</h2>
+                    <p>{programme.summary}</p>
+                    <p className="sample-note">{programme.format}</p>
+                    <ArrowLink href={`/programmes/${programme.slug}`}>Programme details</ArrowLink>
+                  </article>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGrid>
           </div>
         </section>
       </div>
@@ -697,22 +711,24 @@ function Coaches() {
       />
       <div className="page-body">
         <section className="section">
-          <div className="kw-container coach-grid">
+          <StaggerGrid className="kw-container coach-grid" stagger={0.08}>
             {coaches.map((coach) => (
-              <article className="coach-card" key={coach.slug}>
-                <div className="coach-avatar" aria-hidden="true">
-                  {coach.initials}
-                </div>
-                <div className="coach-info">
-                  <span className="coach-role">{coach.role}</span>
-                  <h2 className="coach-heading">{coach.name}</h2>
-                  <p>{coach.credentials}</p>
-                  <p className="sample-note">Portrait, biography, experience and specialisms: to confirm</p>
-                  <ArrowLink href={`/coaches/${coach.slug}`}>View coach profile</ArrowLink>
-                </div>
-              </article>
+              <StaggerItem key={coach.slug}>
+                <article className="coach-card">
+                  <div className="coach-avatar" aria-hidden="true">
+                    {coach.initials}
+                  </div>
+                  <div className="coach-info">
+                    <span className="coach-role">{coach.role}</span>
+                    <h2 className="coach-heading">{coach.name}</h2>
+                    <p>{coach.credentials}</p>
+                    <p className="sample-note">Portrait, biography, experience and specialisms: to confirm</p>
+                    <ArrowLink href={`/coaches/${coach.slug}`}>View coach profile</ArrowLink>
+                  </div>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </section>
       </div>
       <CTA />
@@ -767,16 +783,20 @@ function Branches() {
       <div className="page-body">
         <section className="section">
           <div className="kw-container branch-layout">
-            <div className="branch-grid">
+            <StaggerGrid className="branch-grid" stagger={0.045}>
               {branches.map((branch) => (
-                <Link href={`/branches/${branch.slug}`} className="branch-card" key={branch.slug}>
-                  <i aria-hidden="true" />
-                  <span>{branch.name}</span>
-                  <span aria-hidden="true">↗</span>
-                </Link>
+                <StaggerItem key={branch.slug}>
+                  <Link href={`/branches/${branch.slug}`} className="branch-card">
+                    <i aria-hidden="true" />
+                    <span>{branch.name}</span>
+                    <span aria-hidden="true">↗</span>
+                  </Link>
+                </StaggerItem>
               ))}
-            </div>
-            <Schedule headingAs="h2" />
+            </StaggerGrid>
+            <Reveal delay={0.1}>
+              <Schedule headingAs="h2" />
+            </Reveal>
           </div>
         </section>
       </div>
@@ -834,21 +854,23 @@ function Events() {
       />
       <div className="page-body">
         <section className="section">
-          <div className="kw-container event-grid">
+          <StaggerGrid className="kw-container event-grid">
             {sampleEvents.map((event) => (
-              <article className="event-card" key={event.slug}>
-                <div className="event-image">
-                  <StockImage asset={event.image} sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 33vw" />
-                </div>
-                <div className="event-copy">
-                  <span className="event-tag">Sample event</span>
-                  <h2 className="event-heading">{event.title}</h2>
-                  <p>{event.note}</p>
-                  <ArrowLink href={`/events/${event.slug}`}>View event page</ArrowLink>
-                </div>
-              </article>
+              <StaggerItem key={event.slug}>
+                <article className="event-card">
+                  <div className="event-image">
+                    <StockImage asset={event.image} sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+                  </div>
+                  <div className="event-copy">
+                    <span className="event-tag">Sample event</span>
+                    <h2 className="event-heading">{event.title}</h2>
+                    <p>{event.note}</p>
+                    <ArrowLink href={`/events/${event.slug}`}>View event page</ArrowLink>
+                  </div>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </section>
       </div>
       <CTA />

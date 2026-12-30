@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ImageAsset } from './content';
 import { academy, waLink } from './content';
 import { GalleryGrid, Header } from './client-components';
+import { PageEntrance } from './motion';
 
 export { GalleryGrid, Header };
 
@@ -96,7 +97,9 @@ export function SiteChrome({ children, currentPath = '' }: { children: React.Rea
         Skip to main content
       </a>
       <Header currentPath={currentPath} />
-      <main id="main-content">{children}</main>
+      <main id="main-content">
+        <PageEntrance>{children}</PageEntrance>
+      </main>
       <Footer />
     </>
   );

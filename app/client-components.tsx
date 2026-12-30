@@ -3,8 +3,16 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { AnimatePresence, m } from 'motion/react';
 import type { ImageAsset } from './content';
 import { navItems } from './content';
+import {
+  EDITORIAL_EASE,
+  MOTION_DURATION,
+  MOTION_STAGGER,
+  SNAPPY_SPRING,
+  SOFT_SPRING,
+} from './motion-tokens';
 
 export type GalleryItem = {
   title: string;
@@ -61,11 +69,22 @@ export function Header({ currentPath = '' }: { currentPath?: string }) {
           </span>
         </Link>
         <nav className="nav-links" aria-label="Primary navigation">
-          {navItems.map(([label, href]) => (
-            <Link key={href} href={href} aria-current={currentPath === href ? 'page' : undefined}>
-              {label}
-            </Link>
-          ))}
+          {navItems.map(([label, href]) => {
+            const isActive = currentPath === href;
+            return (
+              <Link key={href} href={href} aria-current={isActive ? 'page' : undefined}>
+                {label}
+                {isActive && (
+                  <m.span
+                    layoutId="active-nav-indicator"
+                    className="nav-active-bar"
+                    transition={SNAPPY_SPRING}
+                    aria-hidden="true"
+                  />
+                )}
+              </Link>
+            );
+          })}
         </nav>
         <div className="nav-actions">
           <span className="language" aria-label="Teaching languages: Sinhala and English">
@@ -78,7 +97,7 @@ export function Header({ currentPath = '' }: { currentPath?: string }) {
           >
             Enquire now <span aria-hidden="true">↗</span>
           </Link>
-          <button
+          <m.button
             ref={toggleRef}
             className="mobile-toggle"
             type="button"
@@ -86,33 +105,67 @@ export function Header({ currentPath = '' }: { currentPath?: string }) {
             aria-controls="mobile-navigation"
             aria-label={open ? 'Close navigation' : 'Open navigation'}
             onClick={() => setOpen((value) => !value)}
+            whileTap={{ scale: 0.92 }}
+            transition={{ duration: MOTION_DURATION.micro }}
           >
             {open ? '×' : '☰'}
-          </button>
+          </m.button>
         </div>
       </div>
-      {open && (
-        <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
-          {navItems.map(([label, href]) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={currentPath === href ? 'page' : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {label}
-            </Link>
-          ))}
-          <Link
-            href="/contact"
-            className="kw-button kw-button-primary"
-            aria-current={currentPath === '/contact' ? 'page' : undefined}
-            onClick={() => setOpen(false)}
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <m.nav
+            key="mobile-navigation"
+            id="mobile-navigation"
+            className="mobile-nav"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: MOTION_DURATION.modal, ease: EDITORIAL_EASE }}
           >
-            Enquire now <span aria-hidden="true">↗</span>
-          </Link>
-        </nav>
-      )}
+            {navItems.map(([label, href], index) => (
+              <m.div
+                key={href}
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: MOTION_DURATION.card,
+                  delay: index * MOTION_STAGGER.nav,
+                  ease: EDITORIAL_EASE,
+                }}
+              >
+                <Link
+                  href={href}
+                  aria-current={currentPath === href ? 'page' : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  {label}
+                </Link>
+              </m.div>
+            ))}
+            <m.div
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: MOTION_DURATION.card,
+                delay: navItems.length * MOTION_STAGGER.nav,
+                ease: EDITORIAL_EASE,
+              }}
+            >
+              <Link
+                href="/contact"
+                className="kw-button kw-button-primary"
+                aria-current={currentPath === '/contact' ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+              >
+                Enquire now <span aria-hidden="true">↗</span>
+              </Link>
+            </m.div>
+          </m.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
@@ -127,6 +180,7 @@ function buildCaption(title: string, asset: ImageAsset) {
 
 export function GalleryGrid({ items }: { items: GalleryItem[] }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -154,8 +208,10 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
       if (event.key === 'Escape') {
         setActiveIndex(null);
       } else if (event.key === 'ArrowRight') {
+        setDirection(1);
         setActiveIndex((prev) => (prev === null ? null : (prev + 1) % items.length));
       } else if (event.key === 'ArrowLeft') {
+        setDirection(-1);
         setActiveIndex((prev) => (prev === null ? null : (prev - 1 + items.length) % items.length));
       } else if (event.key === 'Tab' && modalRef.current) {
         const focusables = modalRef.current.querySelectorAll<HTMLElement>(
@@ -181,18 +237,44 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
     };
   }, [isOpen, items.length]);
 
+  const goPrev = () => {
+    setDirection(-1);
+    setActiveIndex((prev) => (prev === null ? null : (prev - 1 + items.length) % items.length));
+  };
+
+  const goNext = () => {
+    setDirection(1);
+    setActiveIndex((prev) => (prev === null ? null : (prev + 1) % items.length));
+  };
+
   return (
     <>
       <div className="album-grid">
         {items.map((item, index) => (
-          <div className="album-tile" key={item.slug}>
-            <button
+          <m.div
+            className="album-tile"
+            key={item.slug}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{
+              duration: MOTION_DURATION.reveal,
+              delay: Math.min(index, 5) * MOTION_STAGGER.cards,
+              ease: EDITORIAL_EASE,
+            }}
+          >
+            <m.button
               ref={(el) => {
                 triggerRefs.current[index] = el;
               }}
               type="button"
               className="album-card"
-              onClick={() => setActiveIndex(index)}
+              onClick={() => {
+                setDirection(1);
+                setActiveIndex(index);
+              }}
+              whileTap={{ scale: 0.985 }}
+              transition={{ duration: MOTION_DURATION.micro }}
               aria-label={`Open ${item.title} image viewer`}
             >
               <Image
@@ -209,79 +291,99 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 <strong>{item.title}</strong>
                 <span>Open lightbox ↗</span>
               </span>
-            </button>
+            </m.button>
             <Link className="album-detail-link" href={`/gallery/${item.slug}`}>
               Album page <span aria-hidden="true">↗</span>
             </Link>
-          </div>
+          </m.div>
         ))}
       </div>
 
-      {activeItem && (
-        <div
-          className="gallery-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeItem.title}
-          onClick={() => setActiveIndex(null)}
-        >
-          <div
-            ref={modalRef}
-            className="gallery-modal-inner"
-            onClick={(event) => event.stopPropagation()}
+      <AnimatePresence>
+        {activeItem && (
+          <m.div
+            key="gallery-modal-backdrop"
+            className="gallery-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeItem.title}
+            onClick={() => setActiveIndex(null)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: MOTION_DURATION.modal, ease: EDITORIAL_EASE }}
           >
-            <button
-              ref={closeRef}
-              type="button"
-              className="gallery-modal-close"
-              onClick={() => setActiveIndex(null)}
-              aria-label="Close image viewer"
+            <m.div
+              ref={modalRef}
+              className="gallery-modal-inner"
+              onClick={(event) => event.stopPropagation()}
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: 6 }}
+              transition={SOFT_SPRING}
             >
-              ×
-            </button>
-            <Image
-              src={activeItem.image.src}
-              alt={activeItem.image.alt}
-              width={activeItem.image.width}
-              height={activeItem.image.height}
-              sizes="90vw"
-              className="gallery-modal-image"
-            />
-            <div className="gallery-modal-bar">
-              <p className="gallery-modal-caption">{buildCaption(activeItem.title, activeItem.image)}</p>
-              <div className="gallery-modal-controls">
-                <button
-                  type="button"
-                  className="gallery-nav-btn"
-                  onClick={() =>
-                    setActiveIndex((prev) => (prev === null ? null : (prev - 1 + items.length) % items.length))
-                  }
-                  aria-label="Previous image"
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  className="gallery-nav-btn"
-                  onClick={() =>
-                    setActiveIndex((prev) => (prev === null ? null : (prev + 1) % items.length))
-                  }
-                  aria-label="Next image"
-                >
-                  →
-                </button>
-                <Link
-                  href={`/gallery/${activeItem.slug}`}
-                  className="kw-button kw-button-light gallery-modal-link"
-                  onClick={() => setActiveIndex(null)}
-                >
-                  View album <span aria-hidden="true">↗</span>
-                </Link>
+              <button
+                ref={closeRef}
+                type="button"
+                className="gallery-modal-close"
+                onClick={() => setActiveIndex(null)}
+                aria-label="Close image viewer"
+              >
+                ×
+              </button>
+              <div className="gallery-modal-stage">
+                <AnimatePresence mode="wait" initial={false} custom={direction}>
+                  <m.div
+                    key={activeItem.slug}
+                    custom={direction}
+                    initial={{ opacity: 0, x: direction * 28 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: direction * -28 }}
+                    transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+                  >
+                    <Image
+                      src={activeItem.image.src}
+                      alt={activeItem.image.alt}
+                      width={activeItem.image.width}
+                      height={activeItem.image.height}
+                      sizes="90vw"
+                      className="gallery-modal-image"
+                    />
+                  </m.div>
+                </AnimatePresence>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="gallery-modal-bar">
+                <p className="gallery-modal-caption">{buildCaption(activeItem.title, activeItem.image)}</p>
+                <div className="gallery-modal-controls">
+                  <button
+                    type="button"
+                    className="gallery-nav-btn"
+                    onClick={goPrev}
+                    aria-label="Previous image"
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    className="gallery-nav-btn"
+                    onClick={goNext}
+                    aria-label="Next image"
+                  >
+                    →
+                  </button>
+                  <Link
+                    href={`/gallery/${activeItem.slug}`}
+                    className="kw-button kw-button-light gallery-modal-link"
+                    onClick={() => setActiveIndex(null)}
+                  >
+                    View album <span aria-hidden="true">↗</span>
+                  </Link>
+                </div>
+              </div>
+            </m.div>
+          </m.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
