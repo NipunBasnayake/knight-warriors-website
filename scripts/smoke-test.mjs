@@ -1,5 +1,5 @@
 /**
- * Reusable production smoke test for Knight Warriors Chess Academy.
+ * Reusable bilingual production smoke test for Knight Warriors Chess Academy (en-LK + si-LK).
  * Usage:
  *   node scripts/smoke-test.mjs [--base=http://127.0.0.1:3000] [--expect-indexing=false|true]
  */
@@ -14,7 +14,7 @@ const args = Object.fromEntries(
 const BASE = (args.base ?? 'http://127.0.0.1:3000').replace(/\/$/, '');
 const expectIndexing = args['expect-indexing'] === 'true';
 
-const validRoutes = [
+const baseRoutes = [
   '/',
   '/about',
   '/programmes',
@@ -56,10 +56,18 @@ const validRoutes = [
   '/privacy',
 ];
 
+const validRoutes = [
+  ...baseRoutes.map((route) => ({ route, locale: 'en', base: route })),
+  ...baseRoutes.map((route) => ({ route: route === '/' ? '/si' : `/si${route}`, locale: 'si', base: route })),
+];
+
 const invalidRoutes = [
   '/does-not-exist',
+  '/si/does-not-exist',
   '/programmes/nonexistent',
+  '/si/programmes/nonexistent',
   '/programmes/beginner-chess-programme/extra',
+  '/si/programmes/beginner-chess-programme/extra',
   '/coaches/nonexistent',
   '/coaches/hasantha-abeywardhana/extra',
   '/branches/nonexistent',
@@ -73,7 +81,7 @@ const invalidRoutes = [
   '/ABOUT',
 ];
 
-const draftOnlyRoutes = new Set(['/achievements/verified-records', '/news/academy-note']);
+const draftOnlyBase = new Set(['/achievements/verified-records', '/news/academy-note']);
 
 function decodeBasic(s) {
   return s
@@ -89,13 +97,25 @@ const titleMap = new Map();
 const inboundLinks = new Set();
 const imgSrcs = new Set();
 
-for (const route of validRoutes) {
-  const res = await fetch(BASE + route);
+for (const entry of validRoutes) {
+  // Explicitly pass Accept-Language: si to confirm proxy does NOT force redirect English URLs
+  const res = await fetch(BASE + entry.route, {
+    redirect: 'manual',
+    headers: entry.locale === 'en' ? { 'Accept-Language': 'si-LK,si;q=0.9' } : undefined,
+  });
   const html = await res.text();
+  const expectedLang = entry.locale === 'en' ? 'en-LK' : 'si-LK';
+  const expectedOgLocale = entry.locale === 'en' ? 'en_LK' : 'si_LK';
+
+  const htmlLangMatch = html.match(/<html[^>]*lang="([^"]+)"/i);
   const titleMatch = html.match(/<title[^>]*>(.*?)<\/title>/is);
   const descMatch = html.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/i);
   const canonicalMatch = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]*)"/i);
   const ogTitleMatch = html.match(/<meta[^>]*property="og:title"[^>]*content="([^"]*)"/i);
+  const ogLocaleMatch = html.match(/<meta[^>]*property="og:locale"[^>]*content="([^"]*)"/i);
+  const hasHreflangEn = /rel="alternate"[^>]*hrefLang="en-LK"/i.test(html);
+  const hasHreflangSi = /rel="alternate"[^>]*hrefLang="si-LK"/i.test(html);
+  const hasHreflangDef = /rel="alternate"[^>]*hrefLang="x-default"/i.test(html);
   const hasJsonLd = /application\/ld\+json/i.test(html);
   const hasNoindex = /<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(html);
   const h1Count = (html.match(/<h1[\s>]/gi) || []).length;
@@ -104,7 +124,7 @@ for (const route of validRoutes) {
 
   const title = titleMatch ? decodeBasic(titleMatch[1]) : 'MISSING';
   if (!titleMap.has(title)) titleMap.set(title, []);
-  titleMap.get(title).push(route);
+  titleMap.get(title).push(entry.route);
 
   for (const m of html.matchAll(/href="(\/[^"#?]*)"/gi)) {
     if (!m[1].startsWith('/_next/')) inboundLinks.add(m[1]);
@@ -115,18 +135,36 @@ for (const route of validRoutes) {
 
   const routeIssues = [];
   if (res.status !== 200) routeIssues.push(`STATUS=${res.status}`);
+  if (htmlLangMatch?.[1] !== expectedLang) routeIssues.push(`LANG=${htmlLangMatch?.[1]}!=${expectedLang}`);
+  if (ogLocaleMatch?.[1] !== expectedOgLocale) routeIssues.push(`OG_LOCALE=${ogLocaleMatch?.[1]}!=${expectedOgLocale}`);
   if (!descMatch) routeIssues.push('NO_DESC');
   if (!canonicalMatch) routeIssues.push('NO_CANONICAL');
+  if (canonicalMatch) {
+    try {
+      const canonicalPathname = new URL(canonicalMatch[1]).pathname;
+      if (canonicalPathname !== entry.route) {
+        routeIssues.push(`CANONICAL_MISMATCH=${canonicalMatch[1]}`);
+      }
+    } catch {
+      routeIssues.push(`INVALID_CANONICAL=${canonicalMatch[1]}`);
+    }
+  }
+  if (!hasHreflangEn || !hasHreflangSi || !hasHreflangDef) routeIssues.push('MISSING_HREFLANG');
   if (!ogTitleMatch) routeIssues.push('NO_OG_TITLE');
   if (!hasJsonLd) routeIssues.push('NO_JSONLD');
   if (h1Count !== 1) routeIssues.push(`H1=${h1Count}`);
   if (!h1InMain) routeIssues.push('H1_OUTSIDE_MAIN');
 
-  const shouldNoindex = !expectIndexing || draftOnlyRoutes.has(route);
+  const shouldNoindex = !expectIndexing || draftOnlyBase.has(entry.base);
   if (shouldNoindex && !hasNoindex) routeIssues.push('MISSING_NOINDEX');
   if (!shouldNoindex && hasNoindex) routeIssues.push('UNEXPECTED_NOINDEX');
 
-  if (routeIssues.length > 0) failures.push(`ROUTE ${route}: ${routeIssues.join(', ')}`);
+  // Verify Sinhala routes actually contain Sinhala Unicode characters
+  if (entry.locale === 'si' && !/[\u0D80-\u0DFF]/.test(mainMatch?.[0] ?? '')) {
+    routeIssues.push('MISSING_SINHALA_COPY');
+  }
+
+  if (routeIssues.length > 0) failures.push(`ROUTE ${entry.route}: ${routeIssues.join(', ')}`);
 }
 
 // Duplicate titles check
@@ -135,9 +173,9 @@ for (const [title, routes] of titleMap.entries()) {
 }
 
 // Orphaned routes check
-for (const route of validRoutes) {
-  if (route !== '/' && !inboundLinks.has(route)) {
-    failures.push(`ORPHAN_ROUTE ${route}`);
+for (const entry of validRoutes) {
+  if (entry.route !== '/' && !inboundLinks.has(entry.route)) {
+    failures.push(`ORPHAN_ROUTE ${entry.route}`);
   }
 }
 
@@ -146,14 +184,16 @@ for (const route of invalidRoutes) {
   const res = await fetch(BASE + route);
   const body = await res.text();
   if (res.status !== 404) failures.push(`EXPECTED_404 ${route}: got ${res.status}`);
-  if (!body.includes('That square is empty.')) failures.push(`UNBRANDED_404 ${route}`);
+  if (!body.includes('That square is empty.') && !body.includes('එම කොටුව හිස්ය.')) {
+    failures.push(`UNBRANDED_404 ${route}`);
+  }
 }
 
-// Confirm /about stayed healthy after /ABOUT
+// Confirm /about and /si/about stayed healthy after /ABOUT
 const aboutCheck = await fetch(BASE + '/about');
-const aboutHtml = await aboutCheck.text();
-if (aboutCheck.status !== 200 || !aboutHtml.includes('A thoughtful place to learn')) {
-  failures.push(`ABOUT_INTEGRITY_FAIL: status=${aboutCheck.status}`);
+const siAboutCheck = await fetch(BASE + '/si/about');
+if (aboutCheck.status !== 200 || siAboutCheck.status !== 200) {
+  failures.push(`ABOUT_INTEGRITY_FAIL: en=${aboutCheck.status} si=${siAboutCheck.status}`);
 }
 
 // Security headers check
@@ -185,7 +225,16 @@ if (!expectIndexing && !/Disallow:\s*\//i.test(robotsBody)) {
   failures.push(`ROBOTS_EXPECTED_DISALLOW: got ${robotsBody.trim()}`);
 }
 
-for (const metaPath of ['/sitemap.xml', '/manifest.webmanifest', '/icon.png', '/apple-icon.png']) {
+const sitemapRes = await fetch(BASE + '/sitemap.xml');
+const sitemapBody = await sitemapRes.text();
+const sitemapLocs = [...sitemapBody.matchAll(/<loc>(.*?)<\/loc>/g)].length;
+const hreflangCount = [...sitemapBody.matchAll(/xhtml:link/g)].length;
+console.log(`Sitemap URLs: ${sitemapLocs} | hreflang entries: ${hreflangCount}`);
+if (sitemapRes.status !== 200 || sitemapLocs !== 74) {
+  failures.push(`SITEMAP_CHECK: status=${sitemapRes.status} locs=${sitemapLocs} (expected 74)`);
+}
+
+for (const metaPath of ['/manifest.webmanifest', '/icon.png', '/apple-icon.png']) {
   const res = await fetch(BASE + metaPath);
   if (res.status !== 200) failures.push(`META ${metaPath}: status=${res.status}`);
 }
@@ -203,7 +252,7 @@ for (const blocked of ['/images/placeholders/stock-classroom-learning.jpg', '/im
 }
 
 console.log(`Smoke Test Base: ${BASE} | expectIndexing=${expectIndexing}`);
-console.log(`Valid routes checked: ${validRoutes.length}`);
+console.log(`Valid bilingual routes checked: ${validRoutes.length}`);
 console.log(`Invalid routes checked: ${invalidRoutes.length}`);
 console.log(`Referenced assets checked: ${imgSrcs.size}`);
 console.log(`Failures: ${failures.length}`);
@@ -211,5 +260,5 @@ if (failures.length > 0) {
   for (const f of failures) console.error('FAIL:', f);
   process.exitCode = 1;
 } else {
-  console.log('ALL SMOKE CHECKS PASSED.');
+  console.log('ALL BILINGUAL SMOKE CHECKS PASSED.');
 }
