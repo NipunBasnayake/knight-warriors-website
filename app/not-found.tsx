@@ -1,38 +1,27 @@
-import Link from 'next/link';
-import { SiteChrome } from './components';
+import { Manrope, Noto_Sans_Sinhala } from 'next/font/google';
+import { LocalizedGlobalNotFound } from './global-not-found-client';
+import './globals.css';
 
-export default function NotFound() {
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-manrope',
+  display: 'swap',
+});
+
+const notoSansSinhala = Noto_Sans_Sinhala({
+  subsets: ['sinhala'],
+  weight: ['400', '600', '700'],
+  variable: '--font-sinhala',
+  display: 'swap',
+});
+
+export default function GlobalNotFound() {
   return (
-    <SiteChrome>
-      <section className="page-hero">
-        <div className="kw-container">
-          <span className="kw-eyebrow" style={{ color: '#a9d8f4' }}>
-            Page not found
-          </span>
-          <h1>That square is empty.</h1>
-          <p>
-            The page you requested could not be found. Return to the Knight Warriors Chess Academy homepage or explore
-            our key sections below.
-          </p>
-        </div>
-      </section>
-      <section className="section">
-        <div className="kw-container empty-panel">
-          <h2>Where would you like to go next?</h2>
-          <p>Use one of the verified academy pages below to continue browsing.</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 24 }}>
-            <Link className="kw-button kw-button-primary" href="/">
-              Back to home <span aria-hidden="true">↗</span>
-            </Link>
-            <Link className="kw-button kw-button-blue" href="/programmes">
-              Explore programmes
-            </Link>
-            <Link className="kw-button kw-button-dark-outline" href="/contact">
-              Contact the academy
-            </Link>
-          </div>
-        </div>
-      </section>
-    </SiteChrome>
+    <html lang="en-LK" className={`${manrope.variable} ${notoSansSinhala.variable}`}>
+      <body>
+        <LocalizedGlobalNotFound />
+      </body>
+    </html>
   );
 }
