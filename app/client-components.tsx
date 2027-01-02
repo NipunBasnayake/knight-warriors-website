@@ -3,17 +3,125 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname as useNextPathname } from 'next/navigation';
+import { AnimatePresence, m } from 'motion/react';
 import type { ImageAsset } from './content';
 import { navItems } from './content';
+import { localizedPath, type AppLocale } from './i18n/routing';
+import {
+  EDITORIAL_EASE,
+  MOTION_DURATION,
+  MOTION_STAGGER,
+  SNAPPY_SPRING,
+  SOFT_SPRING,
+} from './motion-tokens';
+
+export type NavLabels = {
+  about: string;
+  programmes: string;
+  coaches: string;
+  branches: string;
+  events: string;
+  gallery: string;
+  enquireNow: string;
+  primaryLabel: string;
+  mobileLabel: string;
+  homeAria: string;
+  openMenu: string;
+  closeMenu: string;
+  languageSwitcherLabel: string;
+  brandLine1: string;
+  brandLine2: string;
+};
+
+export type GalleryLabels = {
+  openLightbox: string;
+  openViewerAria: string;
+  albumPage: string;
+  closeViewer: string;
+  previousImage: string;
+  nextImage: string;
+  viewAlbum: string;
+};
 
 export type GalleryItem = {
   title: string;
   slug: string;
   category: string;
+  alt: string;
+  placeholderLabel?: string;
   image: ImageAsset;
 };
 
-export function Header({ currentPath = '' }: { currentPath?: string }) {
+function stripLocalePrefix(pathname: string): string {
+  if (pathname === '/si') return '';
+  if (pathname.startsWith('/si/')) return pathname.slice(4);
+  if (pathname === '/en') return '';
+  if (pathname.startsWith('/en/')) return pathname.slice(4);
+  return pathname.replace(/^\/+/, '');
+}
+
+export function LanguageSwitcher({
+  locale,
+  label,
+  className = '',
+  onSwitch,
+}: {
+  locale: AppLocale;
+  label: string;
+  className?: string;
+  onSwitch?: () => void;
+}) {
+  const rawPathname = useNextPathname() || '/';
+  const routePath = stripLocalePrefix(rawPathname);
+  const enHref = localizedPath('en', routePath);
+  const siHref = localizedPath('si', routePath);
+
+  return (
+    <div className={`lang-switcher ${className}`.trim()} role="group" aria-label={label}>
+      <a
+        href={enHref}
+        hrefLang="en-LK"
+        lang="en"
+        className={`lang-option ${locale === 'en' ? 'is-active' : ''}`}
+        aria-current={locale === 'en' ? 'true' : undefined}
+        onClick={onSwitch}
+      >
+        EN
+      </a>
+      <span className="lang-divider" aria-hidden="true">|</span>
+      <a
+        href={siHref}
+        hrefLang="si-LK"
+        lang="si"
+        className={`lang-option ${locale === 'si' ? 'is-active' : ''}`}
+        aria-current={locale === 'si' ? 'true' : undefined}
+        onClick={onSwitch}
+      >
+        සිංහල
+      </a>
+    </div>
+  );
+}
+
+const navKeyMap: Record<string, keyof Pick<NavLabels, 'about' | 'programmes' | 'coaches' | 'branches' | 'events' | 'gallery'>> = {
+  '/about': 'about',
+  '/programmes': 'programmes',
+  '/coaches': 'coaches',
+  '/branches': 'branches',
+  '/events': 'events',
+  '/gallery': 'gallery',
+};
+
+export function Header({
+  locale,
+  currentPath = '',
+  labels,
+}: {
+  locale: AppLocale;
+  currentPath?: string;
+  labels: NavLabels;
+}) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -36,7 +144,7 @@ export function Header({ currentPath = '' }: { currentPath?: string }) {
         setOpen(false);
       }
     };
-    const mq = window.matchMedia('(min-width: 961px)');
+    const mq = window.matchMedia('(min-width: 1081px)');
     const onChange = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
     };
@@ -53,80 +161,147 @@ export function Header({ currentPath = '' }: { currentPath?: string }) {
   return (
     <header ref={headerRef} className="site-header">
       <div className="kw-container nav-shell">
-        <Link className="brand" href="/" aria-label="Knight Warriors Chess Academy home">
+        <Link className="brand" href={localizedPath(locale, '')} aria-label={labels.homeAria}>
           <Image src="/images/knight-warriors-logo-sm.webp" alt="" width={55} height={55} preload />
           <span className="brand-copy">
-            <strong>KNIGHT WARRIORS</strong>
-            <span>CHESS ACADEMY</span>
+            <strong>{labels.brandLine1}</strong>
+            <span>{labels.brandLine2}</span>
           </span>
         </Link>
-        <nav className="nav-links" aria-label="Primary navigation">
-          {navItems.map(([label, href]) => (
-            <Link key={href} href={href} aria-current={currentPath === href ? 'page' : undefined}>
-              {label}
-            </Link>
-          ))}
+        <nav className="nav-links" aria-label={labels.primaryLabel}>
+          {navItems.map(([, href]) => {
+            const isActive = currentPath === href;
+            const key = navKeyMap[href];
+            return (
+              <Link
+                key={href}
+                href={localizedPath(locale, href)}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {labels[key]}
+                {isActive && (
+                  <m.span
+                    layoutId="active-nav-indicator"
+                    className="nav-active-bar"
+                    transition={SNAPPY_SPRING}
+                    aria-hidden="true"
+                  />
+                )}
+              </Link>
+            );
+          })}
         </nav>
         <div className="nav-actions">
-          <span className="language" aria-label="Teaching languages: Sinhala and English">
-            <span lang="si">සිං</span> / EN
-          </span>
+          <LanguageSwitcher locale={locale} label={labels.languageSwitcherLabel} className="desktop-lang" />
           <Link
-            href="/contact"
+            href={localizedPath(locale, 'contact')}
             className="kw-button kw-button-primary"
             aria-current={currentPath === '/contact' ? 'page' : undefined}
           >
-            Enquire now <span aria-hidden="true">↗</span>
+            {labels.enquireNow} <span aria-hidden="true">↗</span>
           </Link>
-          <button
+          <m.button
             ref={toggleRef}
             className="mobile-toggle"
             type="button"
             aria-expanded={open}
             aria-controls="mobile-navigation"
-            aria-label={open ? 'Close navigation' : 'Open navigation'}
+            aria-label={open ? labels.closeMenu : labels.openMenu}
             onClick={() => setOpen((value) => !value)}
+            whileTap={{ scale: 0.92 }}
+            transition={{ duration: MOTION_DURATION.micro }}
           >
             {open ? '×' : '☰'}
-          </button>
+          </m.button>
         </div>
       </div>
-      {open && (
-        <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
-          {navItems.map(([label, href]) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={currentPath === href ? 'page' : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {label}
-            </Link>
-          ))}
-          <Link
-            href="/contact"
-            className="kw-button kw-button-primary"
-            aria-current={currentPath === '/contact' ? 'page' : undefined}
-            onClick={() => setOpen(false)}
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <m.nav
+            key="mobile-navigation"
+            id="mobile-navigation"
+            className="mobile-nav"
+            aria-label={labels.mobileLabel}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: MOTION_DURATION.modal, ease: EDITORIAL_EASE }}
           >
-            Enquire now <span aria-hidden="true">↗</span>
-          </Link>
-        </nav>
-      )}
+            <div className="mobile-lang-row">
+              <LanguageSwitcher
+                locale={locale}
+                label={labels.languageSwitcherLabel}
+                onSwitch={() => setOpen(false)}
+              />
+            </div>
+            {navItems.map(([, href], index) => {
+              const key = navKeyMap[href];
+              return (
+                <m.div
+                  key={href}
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: MOTION_DURATION.card,
+                    delay: index * MOTION_STAGGER.nav,
+                    ease: EDITORIAL_EASE,
+                  }}
+                >
+                  <Link
+                    href={localizedPath(locale, href)}
+                    aria-current={currentPath === href ? 'page' : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    {labels[key]}
+                  </Link>
+                </m.div>
+              );
+            })}
+            <m.div
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: MOTION_DURATION.card,
+                delay: navItems.length * MOTION_STAGGER.nav,
+                ease: EDITORIAL_EASE,
+              }}
+            >
+              <Link
+                href={localizedPath(locale, 'contact')}
+                className="kw-button kw-button-primary"
+                aria-current={currentPath === '/contact' ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {labels.enquireNow} <span aria-hidden="true">↗</span>
+              </Link>
+            </m.div>
+          </m.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
 
-function buildCaption(title: string, asset: ImageAsset) {
-  const parts = [title];
-  if (asset.isPlaceholder && asset.placeholderLabel) parts.push(asset.placeholderLabel);
-  if (asset.creator) parts.push(asset.creator);
-  if (asset.licenseName) parts.push(asset.licenseName);
+function buildCaption(item: GalleryItem) {
+  const parts = [item.title];
+  if (item.image.isPlaceholder && item.placeholderLabel) parts.push(item.placeholderLabel);
+  if (item.image.creator) parts.push(item.image.creator);
+  if (item.image.licenseName) parts.push(item.image.licenseName);
   return parts.join(' · ');
 }
 
-export function GalleryGrid({ items }: { items: GalleryItem[] }) {
+export function GalleryGrid({
+  locale,
+  items,
+  labels,
+}: {
+  locale: AppLocale;
+  items: GalleryItem[];
+  labels: GalleryLabels;
+}) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -154,8 +329,10 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
       if (event.key === 'Escape') {
         setActiveIndex(null);
       } else if (event.key === 'ArrowRight') {
+        setDirection(1);
         setActiveIndex((prev) => (prev === null ? null : (prev + 1) % items.length));
       } else if (event.key === 'ArrowLeft') {
+        setDirection(-1);
         setActiveIndex((prev) => (prev === null ? null : (prev - 1 + items.length) % items.length));
       } else if (event.key === 'Tab' && modalRef.current) {
         const focusables = modalRef.current.querySelectorAll<HTMLElement>(
@@ -181,107 +358,153 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
     };
   }, [isOpen, items.length]);
 
+  const goPrev = () => {
+    setDirection(-1);
+    setActiveIndex((prev) => (prev === null ? null : (prev - 1 + items.length) % items.length));
+  };
+
+  const goNext = () => {
+    setDirection(1);
+    setActiveIndex((prev) => (prev === null ? null : (prev + 1) % items.length));
+  };
+
   return (
     <>
       <div className="album-grid">
         {items.map((item, index) => (
-          <div className="album-tile" key={item.slug}>
-            <button
+          <m.div
+            className="album-tile"
+            key={item.slug}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{
+              duration: MOTION_DURATION.reveal,
+              delay: Math.min(index, 5) * MOTION_STAGGER.cards,
+              ease: EDITORIAL_EASE,
+            }}
+          >
+            <m.button
               ref={(el) => {
                 triggerRefs.current[index] = el;
               }}
               type="button"
               className="album-card"
-              onClick={() => setActiveIndex(index)}
-              aria-label={`Open ${item.title} image viewer`}
+              onClick={() => {
+                setDirection(1);
+                setActiveIndex(index);
+              }}
+              whileTap={{ scale: 0.985 }}
+              transition={{ duration: MOTION_DURATION.micro }}
+              aria-label={labels.openViewerAria.replace('{title}', item.title)}
             >
               <Image
                 src={item.image.src}
-                alt={item.image.alt}
+                alt={item.alt}
                 width={item.image.width}
                 height={item.image.height}
                 sizes="(max-width: 440px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
-              {item.image.isPlaceholder && (
-                <span className="stock-label">{item.image.placeholderLabel}</span>
+              {item.image.isPlaceholder && item.placeholderLabel && (
+                <span className="stock-label">{item.placeholderLabel}</span>
               )}
               <span className="gallery-overlay">
                 <strong>{item.title}</strong>
-                <span>Open lightbox ↗</span>
+                <span>{labels.openLightbox}</span>
               </span>
-            </button>
-            <Link className="album-detail-link" href={`/gallery/${item.slug}`}>
-              Album page <span aria-hidden="true">↗</span>
+            </m.button>
+            <Link className="album-detail-link" href={localizedPath(locale, `gallery/${item.slug}`)}>
+              {labels.albumPage} <span aria-hidden="true">↗</span>
             </Link>
-          </div>
+          </m.div>
         ))}
       </div>
 
-      {activeItem && (
-        <div
-          className="gallery-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeItem.title}
-          onClick={() => setActiveIndex(null)}
-        >
-          <div
-            ref={modalRef}
-            className="gallery-modal-inner"
-            onClick={(event) => event.stopPropagation()}
+      <AnimatePresence>
+        {activeItem && (
+          <m.div
+            key="gallery-modal-backdrop"
+            className="gallery-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeItem.title}
+            onClick={() => setActiveIndex(null)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: MOTION_DURATION.modal, ease: EDITORIAL_EASE }}
           >
-            <button
-              ref={closeRef}
-              type="button"
-              className="gallery-modal-close"
-              onClick={() => setActiveIndex(null)}
-              aria-label="Close image viewer"
+            <m.div
+              ref={modalRef}
+              className="gallery-modal-inner"
+              onClick={(event) => event.stopPropagation()}
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: 6 }}
+              transition={SOFT_SPRING}
             >
-              ×
-            </button>
-            <Image
-              src={activeItem.image.src}
-              alt={activeItem.image.alt}
-              width={activeItem.image.width}
-              height={activeItem.image.height}
-              sizes="90vw"
-              className="gallery-modal-image"
-            />
-            <div className="gallery-modal-bar">
-              <p className="gallery-modal-caption">{buildCaption(activeItem.title, activeItem.image)}</p>
-              <div className="gallery-modal-controls">
-                <button
-                  type="button"
-                  className="gallery-nav-btn"
-                  onClick={() =>
-                    setActiveIndex((prev) => (prev === null ? null : (prev - 1 + items.length) % items.length))
-                  }
-                  aria-label="Previous image"
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  className="gallery-nav-btn"
-                  onClick={() =>
-                    setActiveIndex((prev) => (prev === null ? null : (prev + 1) % items.length))
-                  }
-                  aria-label="Next image"
-                >
-                  →
-                </button>
-                <Link
-                  href={`/gallery/${activeItem.slug}`}
-                  className="kw-button kw-button-light gallery-modal-link"
-                  onClick={() => setActiveIndex(null)}
-                >
-                  View album <span aria-hidden="true">↗</span>
-                </Link>
+              <button
+                ref={closeRef}
+                type="button"
+                className="gallery-modal-close"
+                onClick={() => setActiveIndex(null)}
+                aria-label={labels.closeViewer}
+              >
+                ×
+              </button>
+              <div className="gallery-modal-stage">
+                <AnimatePresence mode="wait" initial={false} custom={direction}>
+                  <m.div
+                    key={activeItem.slug}
+                    custom={direction}
+                    initial={{ opacity: 0, x: direction * 28 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: direction * -28 }}
+                    transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+                  >
+                    <Image
+                      src={activeItem.image.src}
+                      alt={activeItem.alt}
+                      width={activeItem.image.width}
+                      height={activeItem.image.height}
+                      sizes="90vw"
+                      className="gallery-modal-image"
+                    />
+                  </m.div>
+                </AnimatePresence>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="gallery-modal-bar">
+                <p className="gallery-modal-caption">{buildCaption(activeItem)}</p>
+                <div className="gallery-modal-controls">
+                  <button
+                    type="button"
+                    className="gallery-nav-btn"
+                    onClick={goPrev}
+                    aria-label={labels.previousImage}
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    className="gallery-nav-btn"
+                    onClick={goNext}
+                    aria-label={labels.nextImage}
+                  >
+                    →
+                  </button>
+                  <Link
+                    href={localizedPath(locale, `gallery/${activeItem.slug}`)}
+                    className="kw-button kw-button-light gallery-modal-link"
+                    onClick={() => setActiveIndex(null)}
+                  >
+                    {labels.viewAlbum} <span aria-hidden="true">↗</span>
+                  </Link>
+                </div>
+              </div>
+            </m.div>
+          </m.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

@@ -53,10 +53,15 @@
     transition-duration: .01ms !important;
   }
   .kw-button:hover,
+  .kw-button:active,
+  .kw-button:hover span[aria-hidden='true'],
   .program-card:hover,
+  .program-card:hover::after,
   .event-card:hover,
   .coach-card:hover,
   .branch-card:hover,
+  .branch-card:hover i,
+  .branch-card:hover > span:last-child,
   .hero-photo:hover img,
   .event-card:hover .event-image img,
   .achievement-photos figure:hover img,

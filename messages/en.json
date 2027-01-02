@@ -1,0 +1,410 @@
+{
+  "site": {
+    "name": "Knight Warriors Chess Academy",
+    "brandLine1": "KNIGHT WARRIORS",
+    "brandLine2": "CHESS ACADEMY",
+    "tagline": "A Living Reflection of Excellence in the Game of the Wise.",
+    "defaultTitle": "Knight Warriors Chess Academy",
+    "defaultDescription": "Knight Warriors Chess Academy offers physical and online chess coaching in Sinhala and English from Nattandiya across Puttalam District.",
+    "ogDefaultDescription": "Think beyond the board with physical and online chess coaching.",
+    "ogImageAlt": "Stock photo placeholder — chess coaching",
+    "mainLocation": "Nattandiya",
+    "primaryArea": "Puttalam District",
+    "country": "Sri Lanka",
+    "languagesValue": "Sinhala and English",
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "about": "About",
+    "programmes": "Programmes",
+    "coaches": "Coaches",
+    "branches": "Branches",
+    "events": "Events",
+    "gallery": "Gallery",
+    "enquireNow": "Enquire now",
+    "primaryLabel": "Primary navigation",
+    "mobileLabel": "Mobile navigation",
+    "homeAria": "Knight Warriors Chess Academy home",
+    "openMenu": "Open navigation",
+    "closeMenu": "Close navigation",
+    "languageSwitcherLabel": "Choose language"
+  },
+  "footer": {
+    "aboutText": "A Living Reflection of Excellence in the Game of the Wise. Physical and online chess coaching from Nattandiya across Puttalam District.",
+    "explore": "Explore",
+    "discover": "Discover",
+    "talk": "Talk to the academy",
+    "aboutLink": "About the academy",
+    "programmesLink": "Programmes",
+    "coachesLink": "Coaches",
+    "branchesLink": "Branches",
+    "eventsLink": "Events",
+    "achievementsLink": "Achievements",
+    "galleryLink": "Gallery",
+    "newsLink": "News",
+    "privacyLink": "Privacy notice",
+    "whatsapp1": "WhatsApp 1",
+    "whatsapp2": "WhatsApp 2",
+    "copyright": "© {year} Knight Warriors Chess Academy",
+    "phaseNote": "Phase 1 public website · content-led and ready to grow"
+  },
+  "cta": {
+    "title": "Ready for the next move?",
+    "body": "Talk to Knight Warriors about current programmes, locations and how to begin. Schedules and fees are shared directly by the academy.",
+    "button": "Contact the academy"
+  },
+  "images": {
+    "stockLabel": "STOCK PHOTO — REPLACE",
+    "stockFailedLabel": "STOCK PHOTO — REPLACE · DOWNLOAD FAILED",
+    "alt": {
+      "students": "Children concentrating over a chess board during a coaching session",
+      "classroom": "Young learners gathered around a chess lesson",
+      "tournament": "Children playing chess in a tournament setting",
+      "overview": "Overhead view of children competing at chess boards",
+      "greyPieces": "Neutral chess detail placeholder; the manifest image was unavailable to download",
+      "darkPieces": "Neutral chess detail placeholder; the manifest image was unavailable to download"
+    }
+  },
+  "schedule": {
+    "title": "A week on the board",
+    "subtitle": "Illustrative week: 4–10 January 2027 · two hours per session.",
+    "footnote": "Coach allocation, fees, exact venues and online times remain to be confirmed.",
+    "days": {
+      "monday": "Monday, 4 January",
+      "tuesday": "Tuesday, 5 January",
+      "wednesday": "Wednesday, 6 January",
+      "thursday": "Thursday, 7 January",
+      "friday": "Friday, 8 January",
+      "saturday": "Saturday, 9 January",
+      "sunday": "Sunday, 10 January"
+    }
+  },
+  "home": {
+    "eyebrow": "Think beyond the board",
+    "titlePrefix": "A living reflection of",
+    "titleAccent": "excellence.",
+    "lead": "Knight Warriors Chess Academy helps learners build a thoughtful relationship with the game through physical and online coaching in Sinhala and English.",
+    "primaryCta": "Start a conversation",
+    "secondaryCta": "Explore programmes",
+    "heroNote": "Established 2015 · Main location: Nattandiya · Puttalam District",
+    "stampLabel": "Established",
+    "factsAria": "Academy facts",
+    "factEstablished": "Academy established",
+    "factLocations": "Supplied training locations",
+    "factLanguages": "Teaching languages",
+    "factModesValue": "2 ways",
+    "factModes": "Physical + online coaching",
+    "aboutCaptionTitle": "Move with purpose.",
+    "aboutCaptionSub": "The Knight's Path",
+    "aboutEyebrow": "The academy",
+    "aboutTitle": "Chess is a way of thinking, not just a game.",
+    "aboutBody": "From Nattandiya in Puttalam District, Knight Warriors Chess Academy creates space for learners to study the board, practise with intent and grow through the discipline of chess.",
+    "valuesNote": "Suggested values — draft awaiting academy approval",
+    "aboutLink": "Discover the academy",
+    "programmesEyebrow": "Training pathways",
+    "programmesTitle": "Find the right next move.",
+    "programmesLead": "These programme categories are proposed placeholders while the academy confirms its official course structure, schedules and fees.",
+    "viewProgramme": "View programme",
+    "coachesEyebrow": "Meet the coaches",
+    "coachesTitle": "Guidance for every position.",
+    "coachesLead": "Meet the supplied coaching team. Biographies and approved portrait photographs are still awaiting academy confirmation.",
+    "coachConfirmNote": "Portrait and biography to confirm",
+    "viewProfile": "View profile",
+    "achievementsEyebrow": "Verified, when ready",
+    "achievementsTitle": "Every result deserves the right story.",
+    "achievementsBody": "No tournament victories, medals or placements are published here without official evidence and academy approval. The public achievements archive is ready for verified records.",
+    "achievementsLink": "Explore achievements",
+    "eventsEyebrow": "On the calendar",
+    "eventsTitle": "Make room for the next game.",
+    "eventsLead": "Event cards are sample placeholders for the design system. No upcoming tournament has been confirmed in the supplied brief.",
+    "sampleEventTag": "Sample event",
+    "eventDetails": "Event details",
+    "galleryEyebrow": "Gallery",
+    "galleryTitle": "A place for the moments between moves.",
+    "galleryLead": "Temporary stock imagery is clearly marked until approved academy photography and consent records are available.",
+    "albumPreview": "Album preview",
+    "viewAllAlbums": "View all albums",
+    "branchesEyebrow": "Find your branch",
+    "branchesTitle": "Seven locations. One shared path.",
+    "branchesLead": "Branch names are supplied. Street addresses, map pins, contact persons and confirmed timetables are still to be collected."
+  },
+  "values": [
+    "Excellence and continuous improvement",
+    "Discipline and commitment",
+    "Respect and sportsmanship",
+    "Strategic thinking and creativity",
+    "Integrity and fair play",
+    "Growth through learning and competition"
+  ],
+  "about": {
+    "eyebrow": "The Knight's Path",
+    "title": "A thoughtful place to learn the game of the wise.",
+    "description": "Knight Warriors Chess Academy was established in 2015 and operates from Nattandiya across Puttalam District.",
+    "captionTitle": "Since 2015.",
+    "captionSub": "Supplied academy fact",
+    "storyEyebrow": "Our story",
+    "storyTitle": "Built around the habit of thinking well.",
+    "storyP1": "The supplied academy story begins in 2015. Knight Warriors offers physical and online coaching in Sinhala and English, with Nattandiya as its main location.",
+    "storyP2": "More history, milestones and approved academy photography can be added through the same content model as they are confirmed.",
+    "draftBadge": "Draft — awaiting academy approval",
+    "visionTitle": "Vision",
+    "visionBody": "To become a leading and trusted chess education community in Sri Lanka, nurturing intelligent, disciplined and confident individuals who achieve excellence both on and beyond the chessboard.",
+    "missionTitle": "Mission",
+    "missionBody": "To deliver quality and accessible chess education through structured training, experienced coaching, practical learning and competitive opportunities, empowering every student to progress from their first chess move towards their highest potential.",
+    "valuesTitle": "Proposed values",
+    "valuesDraftNote": "Suggested values — draft"
+  },
+  "programmes": {
+    "eyebrow": "Training pathways",
+    "title": "Start where you are. See how far you can go.",
+    "description": "Proposed programme categories for physical and online chess coaching. Contact the academy for current schedules, fees and eligibility.",
+    "sampleBadge": "Sample programme",
+    "detailsLink": "Programme details",
+    "detailEyebrow": "Sample programme",
+    "detailDescription": "This is a proposed programme category, not an approved published course. Contact the academy for current details.",
+    "detailBadge": "Sample — not an approved course name",
+    "detailHeading": "Make your next move with intention.",
+    "detailBody": "The content model is ready for an academy-approved syllabus, age guidance, outcomes, weekly sessions and eligibility. Until then, use the contact path for current information.",
+    "confirmedHeading": "What is confirmed",
+    "confirmedBody": "Knight Warriors offers physical and online coaching in Sinhala and English. Duration, fees, class schedule and exact age eligibility are contact-only until supplied.",
+    "snapshotTitle": "Programme snapshot",
+    "languagesItem": "Languages: Sinhala and English",
+    "feesItem": "Fees: Contact for details",
+    "statusItem": "Status: Sample / draft",
+    "askButton": "Ask about this programme",
+    "items": {
+      "beginner-chess-programme": {
+        "title": "Beginner Chess Programme",
+        "summary": "A proposed starting point for learning the board, pieces and first plans.",
+        "format": "Physical or online · Contact for details"
+      },
+      "intermediate-chess-programme": {
+        "title": "Intermediate Chess Programme",
+        "summary": "A proposed pathway for players ready to deepen calculation and positional thinking.",
+        "format": "Physical or online · Contact for details"
+      },
+      "advanced-chess-programme": {
+        "title": "Advanced Chess Programme",
+        "summary": "A proposed focused track for stronger players preparing for more demanding positions.",
+        "format": "Physical or online · Contact for details"
+      },
+      "individual-coaching": {
+        "title": "Individual Coaching",
+        "summary": "One-to-one coaching format for a more tailored chess learning journey.",
+        "format": "Format and availability to confirm"
+      },
+      "online-chess-coaching": {
+        "title": "Online Chess Coaching",
+        "summary": "Remote coaching option for learners who prefer to train online.",
+        "format": "Online · Contact for details"
+      },
+      "tournament-practice-preparation": {
+        "title": "Tournament Practice / Preparation",
+        "summary": "A proposed practice format for learners who want structured preparation.",
+        "format": "Format and schedule to confirm"
+      }
+    }
+  },
+  "coaches": {
+    "eyebrow": "Coaching team",
+    "title": "Experience the game with guidance.",
+    "description": "The supplied coaching team is listed with the exact credential wording provided by the academy.",
+    "confirmNote": "Portrait, biography, experience and specialisms: to confirm",
+    "viewProfile": "View coach profile",
+    "detailEyebrow": "Coach profile",
+    "roleLabel": "Chess Coach",
+    "credentialsLead": "The supplied credential wording is preserved exactly as received:",
+    "statusTitle": "Profile status",
+    "statusName": "Name: supplied",
+    "statusRole": "Role: supplied",
+    "statusCredentials": "Credentials: supplied wording",
+    "statusPortrait": "Portrait: awaiting approved photo",
+    "statusFide": "FIDE ID / rating: not published",
+    "noHeadCoachNote": "No head-coach designation has been inferred.",
+    "items": {
+      "hasantha-abeywardhana": {
+        "role": "Chess Coach",
+        "bio": "Profile biography, experience and specialisms are awaiting academy confirmation."
+      },
+      "nipun-basnayaka": {
+        "role": "Chess Coach",
+        "bio": "Profile biography, experience and specialisms are awaiting academy confirmation."
+      }
+    }
+  },
+  "branches": {
+    "eyebrow": "Seven supplied locations",
+    "title": "Find the board closest to you.",
+    "description": "Branch names are confirmed. Contact the academy for directions until full addresses and map pins are supplied.",
+    "detailEyebrow": "Branch details",
+    "detailDescription": "A supplied Knight Warriors branch name in the academy network.",
+    "detailHeading": "Contact us for directions.",
+    "detailBody": "The academy has supplied {branch} as a training location. A street address, map pin, contact person, phone and confirmed session timetable are not yet available in the content seed.",
+    "askDirections": "Ask for directions",
+    "infoTitle": "Branch information",
+    "infoLocation": "Location: {branch}",
+    "infoDistrict": "District / province: to confirm",
+    "infoProgrammes": "Programmes: to confirm",
+    "infoSessions": "Sessions: sample schedule only",
+    "noInventedNote": "No address or map link has been invented.",
+    "names": {
+      "nattandiya": "Nattandiya",
+      "dankotuwa": "Dankotuwa",
+      "kirimatiyana": "Kirimatiyana",
+      "botalegama": "Botalegama",
+      "mahawewa": "Mahawewa",
+      "lunuwila": "Lunuwila",
+      "negombo": "Negombo"
+    }
+  },
+  "events": {
+    "eyebrow": "Events & tournaments",
+    "title": "Keep an eye on the next game.",
+    "description": "The academy has not confirmed an upcoming tournament in the supplied brief. The cards below are visibly marked sample events for layout only.",
+    "sampleTag": "Sample event",
+    "viewPage": "View event page",
+    "detailEyebrow": "Sample event",
+    "detailDescription": "Event details will be announced. This sample page demonstrates the future event structure.",
+    "tbaTitle": "Details to be announced",
+    "tbaDate": "Date and time: to be announced",
+    "tbaVenue": "Venue: to be announced",
+    "tbaRegistration": "Registration: not open",
+    "tbaFee": "Entry fee: not supplied",
+    "tbaRules": "Regulations and results: not supplied",
+    "sampleNote": "Sample event — not an announced tournament.",
+    "contactButton": "Contact the academy",
+    "items": {
+      "junior-chess-championship": {
+        "title": "Junior Chess Championship",
+        "note": "Date and venue to be announced."
+      },
+      "chess-training-workshop": {
+        "title": "Chess Training Workshop",
+        "note": "Date and venue to be announced."
+      },
+      "online-practice-arena": {
+        "title": "Online Practice Arena",
+        "note": "Date and platform to be announced."
+      }
+    }
+  },
+  "gallery": {
+    "eyebrow": "Photo archive",
+    "title": "The moments between moves.",
+    "description": "Temporary stock imagery is used for layout only. Every image is marked STOCK PHOTO — REPLACE until approved academy photography and consent records are available.",
+    "albumMeta": "Album preview · {category} · media and date range to be confirmed",
+    "placeholderNote": "This album is a content placeholder. Replace the image through the local content model when an authorized academy asset is available.",
+    "backToAlbums": "Back to all albums",
+    "openLightbox": "Open lightbox ↗",
+    "openViewerAria": "Open {title} image viewer",
+    "albumPage": "Album page",
+    "closeViewer": "Close image viewer",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "viewAlbum": "View album",
+    "categories": {
+      "archive": "Archive",
+      "learning": "Learning",
+      "academyLife": "Academy life"
+    },
+    "items": {
+      "achievements-awards": { "title": "Achievements & Awards", "category": "archive" },
+      "events-tournaments": { "title": "Events & Tournaments", "category": "archive" },
+      "training-sessions": { "title": "Training Sessions", "category": "learning" },
+      "coaches-academy-team": { "title": "Coaches & Academy Team", "category": "academyLife" },
+      "branches-academy-life": { "title": "Branches & Academy Life", "category": "academyLife" },
+      "chess-camps-workshops": { "title": "Chess Camps & Workshops", "category": "learning" },
+      "online-training": { "title": "Online Training", "category": "learning" },
+      "our-journey-since-2015": { "title": "Our Journey Since 2015", "category": "archive" }
+    }
+  },
+  "achievements": {
+    "eyebrow": "Verified records",
+    "title": "Let the evidence lead.",
+    "description": "Only verified results with academy approval belong in this public archive.",
+    "emptyTitle": "No verified achievements published yet.",
+    "emptyBody": "Publicly indexed tournament records may indicate participation, but no wins, medals or placements are presented without official evidence and confirmation from Knight Warriors.",
+    "draftLink": "View draft achievement record route",
+    "detailEyebrow": "Draft achievement record",
+    "detailTitle": "Evidence before headlines.",
+    "detailDescription": "This detail route is ready for an academy-approved result, but no verified achievement is published yet.",
+    "detailBadge": "Draft — awaiting verified source",
+    "detailHeading": "Achievement details to be confirmed.",
+    "detailBody": "Student or team name, event, date, result, branch, source document and publication consent will be added only after the academy verifies and approves the record."
+  },
+  "news": {
+    "eyebrow": "Newsroom",
+    "title": "Notes for thoughtful players.",
+    "description": "A future home for academy news, chess articles and learning notes.",
+    "badge": "Content to confirm",
+    "emptyTitle": "No approved articles published yet.",
+    "emptyBody": "The article model is ready for academy updates and chess learning content when the first publication is supplied.",
+    "draftLink": "View draft article route",
+    "detailEyebrow": "Draft article",
+    "detailTitle": "An article slot ready for the academy.",
+    "detailDescription": "This is a content-model placeholder, not a published academy article.",
+    "detailBadge": "Draft — awaiting approved copy",
+    "detailHeading": "Article content to be supplied.",
+    "detailBody": "The news detail route supports a future title, summary, body, author, date, cover image and SEO metadata. No article claims or publication date have been invented.",
+    "contactButton": "Contact the academy"
+  },
+  "contact": {
+    "eyebrow": "Start a conversation",
+    "title": "Your next move can begin here.",
+    "description": "Registration is through contact. Ask about current programmes, branch directions, schedules and fees.",
+    "heading": "Contact Knight Warriors.",
+    "body": "Tell the academy what you are looking for and they can share the current options. The public site does not submit a fake enquiry success state; use the direct channels below.",
+    "languagesLabel": "Languages:",
+    "mainLocationLabel": "Main location:",
+    "whatsapp1": "WhatsApp 1",
+    "whatsapp2": "WhatsApp 2",
+    "channelsTitle": "Direct channels",
+    "addressNote": "Street address and map pin: to confirm."
+  },
+  "privacy": {
+    "eyebrow": "Draft notice",
+    "title": "Privacy should be clear.",
+    "description": "This privacy notice is a Phase 1 draft and must be reviewed and approved by the academy before launch.",
+    "badge": "Draft — legal review required",
+    "s1Title": "What this public site is designed to do",
+    "s1Body": "This website is designed to share public academy information, programme categories, branch names, direct contact channels and approved media. It does not provide student accounts, private records, payments or an LMS in Phase 1.",
+    "s2Title": "Media and children",
+    "s2Body": "Temporary stock photos are not academy members or events. Real photographs of minors should only be added with appropriate authorization and parent or guardian consent.",
+    "s3Title": "Contact information",
+    "s3Body": "When you use WhatsApp, phone or email links, the relevant service receives your interaction under its own policies. The academy should add its final data-retention and enquiry-handling terms before launch."
+  },
+  "notFound": {
+    "eyebrow": "Page not found",
+    "title": "That square is empty.",
+    "description": "The page you requested could not be found. Return to the Knight Warriors Chess Academy homepage or explore our key sections below.",
+    "heading": "Where would you like to go next?",
+    "body": "Use one of the verified academy pages below to continue browsing.",
+    "homeButton": "Back to home",
+    "programmesButton": "Explore programmes",
+    "contactButton": "Contact the academy"
+  },
+  "meta": {
+    "homeTitle": "Think beyond the board",
+    "aboutTitle": "About the academy",
+    "programmesTitle": "Chess programmes",
+    "coachesTitle": "Coaching team",
+    "branchesTitle": "Branches and locations",
+    "achievementsTitle": "Achievements",
+    "achievementDetailTitle": "Achievement record",
+    "eventsTitle": "Events and tournaments",
+    "galleryTitle": "Gallery",
+    "newsTitle": "Newsroom",
+    "newsDetailTitle": "Academy note",
+    "contactTitle": "Contact the academy",
+    "privacyTitle": "Privacy notice",
+    "notFoundTitle": "Page not found",
+    "coachDetailSuffix": "Chess Coach",
+    "branchDetailSuffix": "Branch",
+    "programmeDesc": "{title} (sample category) — Knight Warriors Chess Academy, Nattandiya and Puttalam District.",
+    "coachDesc": "{name} ({credentials}) — supplied coach profile at Knight Warriors Chess Academy.",
+    "branchDesc": "{name} training location — Knight Warriors Chess Academy. Contact the academy for address and timetable confirmation.",
+    "eventDesc": "{title} (sample event placeholder) — Knight Warriors Chess Academy.",
+    "galleryDesc": "{title} gallery album preview — Knight Warriors Chess Academy.",
+    "notFoundDesc": "The requested page could not be found on Knight Warriors Chess Academy."
+  }
+}
